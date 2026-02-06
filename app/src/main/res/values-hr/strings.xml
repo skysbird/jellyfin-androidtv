@@ -7,13 +7,13 @@
     <string name="lbl_yes">Da</string>
     <string name="lbl_no">Ne</string>
     <string name="lbl_bracket_unknown">Nepoznato</string>
-    <string name="msg_video_playback_error">"Greška pri reprodukciji "</string>
+    <string name="msg_video_playback_error">"Greška pri izvođenju "</string>
     <string name="lbl_none">Nijedan</string>
     <string name="lbl_recordings">Snimke</string>
     <string name="lbl_videos">Video</string>
     <string name="lbl_people">Osobe</string>
     <string name="lbl_other_options">Ostale opcije</string>
-    <string name="lbl_last_played">"Posljednje reproducirano "</string>
+    <string name="lbl_last_played">"Posljednje izvedeno "</string>
     <string name="lbl_directed_by">Redatelj</string>
     <string name="lbl_ends">Završava</string>
     <string name="lbl_min">" min"</string>
@@ -37,8 +37,8 @@
     <string name="lbl_cancel_recording">Otkaži snimanje</string>
     <string name="lbl_cancel">Odustani</string>
     <string name="lbl_play">Reproduciraj</string>
-    <string name="lbl_shuffle_all">Promiješaj sve</string>
-    <string name="lbl_play_all">Reproduciraj sve</string>
+    <string name="lbl_shuffle_all">Nasumično izvedi</string>
+    <string name="lbl_play_all">Izvedi sve</string>
     <string name="lbl_other">Ostalo</string>
     <string name="lbl_tv_series">Serije</string>
     <string name="lbl_movies">Filmovi</string>
@@ -48,7 +48,7 @@
     <string name="lbl_coming_up">Slijedi</string>
     <string name="lbl_favorites">Favoriti</string>
     <string name="lbl_by_name">Prema nazivu</string>
-    <string name="lbl_latest">Posljednje</string>
+    <string name="lbl_latest">Nedavno dodano</string>
     <string name="lbl_search">Traži</string>
     <string name="lbl_genres">Žanrovi</string>
     <string name="lbl_status">%1$s / %2$s</string>
@@ -110,7 +110,7 @@
     <string name="lbl_end_padding">Završi sa ispunjavanjem</string>
     <string name="lbl_program_ended">Program je završio</string>
     <string name="lbl_begin_padding">Započni sa ispunjavanjem</string>
-    <string name="msg_will_record">Bit će snimljeno</string>
+    <string name="msg_will_record">Biti će snimljeno</string>
     <string name="msg_recording_now">Snima se</string>
     <string name="lbl_tune_to_channel">Uključi kanal</string>
     <string name="lbl_on">Na</string>
@@ -123,11 +123,10 @@
     <string name="lbl_now_playing_track">%1$s od %2$s</string>
     <string name="lbl_add_favorite">Dodaj u omiljene</string>
     <string name="lbl_remove_favorite">Ukloni iz omiljenih</string>
-    <string name="lbl_mark_played">Označi da je reproducirano</string>
-    <string name="lbl_mark_unplayed">Označi da nije reproducirano</string>
-    <string name="lbl_play_first_unwatched">Reproduciraj prvo negledane</string>
+    <string name="lbl_mark_played">Označi da je izvedeno</string>
+    <string name="lbl_mark_unplayed">Označi da nije izvedeno</string>
+    <string name="lbl_play_first_unwatched">Izvedi prvo negledane</string>
     <string name="lbl_search_hint">Traži tekst (tipka izaberi za tipkovnicu)</string>
-    <string name="sum_tv_queuing">Za vrijeme reprodukcije dodaj ostatak sezone u red</string>
     <string name="lbl_tv_queuing">Stavi u red sve sljedeće epizode</string>
     <string name="lbl_empty">Prazno</string>
     <string name="lbl_no_items">Nema stavki</string>
@@ -138,7 +137,7 @@
     <string name="msg_playback_not_allowed">Reprodukcija trenutno nije dozvoljena</string>
     <string name="lbl_born">"Rođen "</string>
     <string name="lbl_valid_server_address">Molimo, unesite adresu poslužitelja (IP ili domena/ime računala)</string>
-    <string name="lbl_play_trailers">Reproduciraj kratke prikaz(e)</string>
+    <string name="lbl_play_trailers">Izvedi najave</string>
     <string name="lbl_trailer">"Kratki prikaz "</string>
     <string name="lbl_runs">U tijeku</string>
     <string name="lbl_artists">Izvođači</string>
@@ -152,10 +151,6 @@
     <string name="lbl_stars">Zvijezde</string>
     <string name="lbl_playback_control_ends">Završava u %1$s</string>
     <string name="lbl_sign_in">Prijavi se</string>
-    <string name="play_with">Reproduciraj sa</string>
-    <string name="play_with_external_app">Reproduciraj sa vanjskom aplikacijom</string>
-    <string name="play_with_exo_player">Reproduciraj sa ExoPlayer</string>
-    <string name="play_with_vlc">Reproduciraj sa LibVLC</string>
     <string name="just_one">Samo ovu</string>
     <string name="turn_off">Ugasi ovu postavku</string>
     <string name="audio_error">Nije moguće reproducirati %1$s</string>
@@ -174,7 +169,6 @@
     <string name="no_player">Nema izvođača</string>
     <string name="mark_watched_message">Stavka se nije reproducirala do kraja. Označiti ju kao pogledanu\?</string>
     <string name="mark_watched">Označi kao gledano</string>
-    <string name="bitrate_auto">Automatski</string>
     <string name="lbl_Reset">Ponovno postavi</string>
     <string name="pref_button_remapping_description">Pritisnite bilo koji gumb na daljinskom upravljaču da mu dodijelite funkciju</string>
     <string name="pref_subtitle_track_button">Gumb zapisa titla</string>
@@ -185,15 +179,10 @@
     <string name="grid_direction">Detekcija mreže</string>
     <string name="pref_device_model">Model uređaja</string>
     <string name="pref_app_theme">Tema aplikacije</string>
-    <string name="pref_libvlc_audio_delay_title">Zadano kašnjenje zvuka za LibVLC</string>
     <string name="watch_now">Gledaj sada</string>
     <string name="pref_next_up_timeout_title">Trajanje brojača do reprodukcije iduće stavke</string>
     <string name="pref_next_up_timeout_summary">Koliko čekati prije reprodukcije iduće stavke</string>
-    <string name="pref_media_player">Preferirani media player</string>
     <string name="pref_about_title">O</string>
-    <string name="pref_video_player_choose">Uvijek pitaj</string>
-    <string name="pref_video_player_external">Vanjska aplikacija</string>
-    <string name="pref_video_player_auto">Automatski odaberi</string>
     <string name="pref_theme_emerald">Klasični Smaragd</string>
     <string name="pref_theme_dark">Tamno (Zadano)</string>
     <string name="lbl_my_media">Moji mediji</string>
@@ -206,7 +195,6 @@
     <string name="lbl_repeat_episodes">Reprize</string>
     <string name="lbl_premieres">Premijere</string>
     <string name="lbl_new_episodes">Nove epizode</string>
-    <string name="lbl_audio_delay">Kašnjenje zvuka</string>
     <string name="lbl_new_only">Samo novo</string>
     <string name="lbl_news">Vijesti</string>
     <string name="lbl_tv_filter_status">za idućih %1$d sati</string>
@@ -243,7 +231,6 @@
     <string name="lbl_just_this_once">Samo ovaj put</string>
     <string name="lbl_select_date">Odaberi datum</string>
     <string name="lbl_in_x_days">Za %d dana</string>
-    <string name="lbl_bitstream_dts">Bitstream DTS zvuk</string>
     <string name="desc_premieres">Prikaži red novih pilot epizoda serija koje gledate</string>
     <string name="lbl_show_premieres">Prikaži premijere sezone</string>
     <string name="lbl_show_backdrop">Prikaži pozadine</string>
@@ -266,8 +253,8 @@
     <string name="lbl_play_from_here">Reproduciraj odavde</string>
     <string name="lbl_now_playing">Reproducira se</string>
     <string name="lbl_prev_item">Prethodna stavka</string>
-    <string name="lbl_next_item">Sljedeća stavka</string>
-    <string name="lbl_open_album">Otvori Album</string>
+    <string name="lbl_next_item">Slijedeća stavka</string>
+    <string name="lbl_open_album">Otvori album</string>
     <string name="lbl_open_artist">Otvori izvođača</string>
     <string name="lbl_add_to_queue">Dodaj u red</string>
     <string name="msg_items_added">" stavki dodano"</string>
@@ -328,7 +315,7 @@
     <string name="enable_playback_module_description">Ovo je eksperimentalna značajka. Ne pružamo podršku.</string>
     <string name="lbl_fit">Normalno</string>
     <string name="lbl_stretch">Rastegni</string>
-    <string name="lbl_auto_crop">Automatsko obrezivanje</string>
+    <string name="lbl_auto_crop">Automatsko obrubljivanje</string>
     <string name="lbl_time_range">%1$s–%2$s</string>
     <string name="lbl_name_date">%1$s (%2$s)</string>
     <string name="lbl_on_channel">Na %1$s</string>
@@ -362,16 +349,13 @@
     <string name="auto_sign_in">Automatska prijava</string>
     <string name="pref_show_backdrop_description">Promijeni pozadinsku sliku u označene stavke</string>
     <string name="lbl_playback_speed">Brzina reprodukcije</string>
-    <string name="pref_video_player_exoplayer">ExoPlayer</string>
     <string name="pref_audio_night_mode">Nočni način zvuka (eksperimentalno)</string>
     <string name="desc_audio_night_mode">Izjednači glasnoću zvuka automatski</string>
-    <string name="lbl_subtitle_fg">Boja podnatpisa</string>
-    <string name="lbl_adjust">Prilagodi</string>
     <string name="select_version">Verzija</string>
     <string name="licenses_link_description">Provjeri license biblioteka korištenih od strane Jellyfin aplikacije</string>
     <string name="license_description">Opis</string>
     <string name="license_author">Autor</string>
-    <string name="home_section_latest_media">Posljednja medija</string>
+    <string name="home_section_latest_media">Nedavno dodani mediji</string>
     <string name="home_section_library">Moja medija</string>
     <string name="home_section_library_small">Moja medija (malo)</string>
     <string name="home_section_resume_audio">Nastavi slušati</string>
@@ -409,9 +393,9 @@
     <string name="crash_report_toast">Oops! Nešto je pošlo po zlu, prijava o grešci poslana je na vaš Jellyfin server.</string>
     <string name="server_setup_incomplete">Postavljanje ovoga servera nije završena. Otvorite Jellyfin u web pregledniku kako bi završili postavljanje prije prijave.</string>
     <string name="app_notification_beta">Aplikacija ažurirana na %1$s
-\nHvala vam za sudjelovanje u Jellyfin beta programu</string>
+\nHvala vam za sudjelovanje u Jellyfin beta programu.</string>
     <string name="item_deleted">%1$s obrisano</string>
-    <string name="lbl_shuffle_queue">Aktiviraj miješanje</string>
+    <string name="lbl_shuffle_queue">Nasumično</string>
     <string name="item_deletion_failed">Nije moguće obrisati %1$s</string>
     <string name="pref_enable_media_management_description">Prikaži mogućnost upravljanja medijom tokom pretraživanja</string>
     <string name="item_delete_confirm_title">Izbriši stavku</string>
@@ -422,7 +406,6 @@
     <string name="live_tv_preferences">Live TV mogućnosti</string>
     <string name="home_sections">Dijelovi početne stranice</string>
     <string name="pref_subtitles_background_title">Omogući pozadinu</string>
-    <string name="pref_video_player_vlc">Lib VLC</string>
     <string name="image_type_thumbnail">Sličica</string>
     <string name="lbl_additional_parts">Dodatni dijelovi</string>
     <string name="home_section_livetv">Live-TV</string>
@@ -445,14 +428,12 @@
     <string name="pref_crash_reports">Pošalji prijavu na server</string>
     <string name="pref_crash_report_logs_enabled">Zapisi će biti uključeni u prijavi greške</string>
     <string name="login_quickconnect_step_3">3. Unesite sljedeći kod:</string>
-    <string name="lbl_subtitle_stroke">Veličina obruba podnatpisa</string>
-    <string name="lbl_subtitle_position">Razmak podnatpisa od dna</string>
     <string name="server_connection_failed_candidates">Nije moguće spojiti se na server, probano sa sljedećim adresama: %1$s</string>
     <string name="color_blue">Plavo</string>
     <string name="pref_login">Prijavi se</string>
     <string name="pref_login_description">Serveri, računi i automatska prijava</string>
     <string name="home_section_resume_book">Nastavi čitati</string>
-    <string name="server_unsupported_notification">Ovaj server koristi Jellyfin verziju %1$s koja nije podržana. Molimo ažurirajte verziju Jellyfin-a na %2$s kako bi nastavili koristiti ovu aplikaciju.</string>
+    <string name="server_unsupported_notification">Server koristi Jellyfin verziju %1$s koja nije podržana. Molimo ažurirajte verziju servera na %2$s kako bi nastavili koristiti ovu aplikaciju.</string>
     <string name="pref_crash_reports_enabled">Prijave o greški biti će poslane na vaš zadnje korišteni server</string>
     <string name="pref_crash_reports_disabled">Prijava o greški neće biti podnesena</string>
     <string name="lbl_subtitle_delay">Kašnjenje podnatpisa</string>
@@ -474,7 +455,7 @@
     <string name="server_issue_missing_version">Nije moguće odrediti server verziju</string>
     <string name="pref_libraries">Biblioteke</string>
     <string name="state_disabled">Neomogućeno</string>
-    <string name="action_use_quickconnect">Upotrijebi QuickConnect</string>
+    <string name="action_use_quickconnect">Koristi QuickConnect</string>
     <string name="pref_video">Video</string>
     <string name="pref_subtitles">Podnatpisi</string>
     <string name="pref_audio">Audio</string>
@@ -490,4 +471,107 @@
     <string name="pref_screensaver_inapp_enabled_description">Prikaži Jellyfin čuvar zaslona kada je aplikacija otvorena</string>
     <string name="lbl_latest_in">Nedavno dodano u %1$s</string>
     <string name="because_you_watched">Zato što si gledao %1$s</string>
+    <string name="photo_albums">Foto albumi</string>
+    <string name="lbl_hide_watched_checkmark">Kad postoje preostale epizode</string>
+    <plurals name="seconds">
+        <item quantity="one">%1$s sekunda</item>
+        <item quantity="few">%1$s sekunde</item>
+        <item quantity="other">%1$s sekundi</item>
+    </plurals>
+    <string name="channels">Kanali</string>
+    <string name="photos">Fotografije</string>
+    <string name="clear_image_cache_content">Iskorišteno: %1$s</string>
+    <plurals name="albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="few">%1$s albuma</item>
+        <item quantity="other">%1$s albuma</item>
+    </plurals>
+    <plurals name="movies">
+        <item quantity="one">%1$s film</item>
+        <item quantity="few">%1$s filma</item>
+        <item quantity="other">%1$s filmova</item>
+    </plurals>
+    <string name="person_birthday_and_age">Rođen(a) %1$s (%2$d)</string>
+    <plurals name="items">
+        <item quantity="one">%1$s stavka</item>
+        <item quantity="few">%1$s stavke</item>
+        <item quantity="other">%1$s stavki</item>
+    </plurals>
+    <plurals name="tv_series">
+        <item quantity="one">%1$s serija</item>
+        <item quantity="few">%1$s serije</item>
+        <item quantity="other">%1$s serija</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="one">%1$s pjesma</item>
+        <item quantity="few">%1$s pjesme</item>
+        <item quantity="other">%1$s pjesmi</item>
+    </plurals>
+    <string name="dolby_vision">Dolby Vision</string>
+    <plurals name="episodes">
+        <item quantity="one">%1$s epizoda</item>
+        <item quantity="few">%1$s epizode</item>
+        <item quantity="other">%1$s epizoda</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%1$s sat</item>
+        <item quantity="few">%1$s sata</item>
+        <item quantity="other">%1$s sati</item>
+    </plurals>
+    <string name="clear_image_cache">Očisti predmemoriju slika</string>
+    <string name="lbl_runtime">Vrijeme izvođenja</string>
+    <plurals name="minutes">
+        <item quantity="one">%1$s minuta</item>
+        <item quantity="few">%1$s minute</item>
+        <item quantity="other">%1$s minuta</item>
+    </plurals>
+    <string name="indicator_subtitles">Titlovi</string>
+    <string name="dolby_atmos">Dolby Atmos</string>
+    <string name="dts_x">DTS-X</string>
+    <string name="dts_hd">DTS-HD</string>
+    <string name="dca">DTS</string>
+    <string name="ac3">DD</string>
+    <string name="eac3">DD+</string>
+    <string name="prefer_exoplayer_ffmpeg">Daj prednost FFMpeg-u za audio</string>
+    <string name="continue_listening">Nastavi slušati</string>
+    <string name="lbl_home">Početna</string>
+    <string name="all_channels">Svi kanali</string>
+    <string name="default_video_zoom">Uobičajeno povećanje</string>
+    <string name="segment_action_nothing">Zanemari</string>
+    <string name="segment_action_skip">Preskoči</string>
+    <string name="segment_type_outro">Odjave</string>
+    <string name="segment_type_preview">Najave</string>
+    <string name="segment_type_unknown">Nepoznati segmenti</string>
+    <string name="segment_type_commercial">Reklame</string>
+    <string name="segment_type_recap">Sažeci</string>
+    <string name="past_24_hours">Prošla 24 sata</string>
+    <string name="segment_type_intro">Uvodi</string>
+    <plurals name="tracks">
+        <item quantity="one">%1$s zapis</item>
+        <item quantity="few">%1$s zapisa</item>
+        <item quantity="other">%1$s zapisi</item>
+    </plurals>
+    <string name="video_start_delay">Odgoda početka videa</string>
+    <string name="pref_screensaver_ageratingrequired_enabled">Prikaži samo stavke sa postavljenom dobnom skupinom</string>
+    <string name="segment_action_ask_to_skip">Pitaj za preskok</string>
+    <string name="pref_mediasegment_actions">Akcije dijelova medija</string>
+    <string name="app_notification_update_soon">Nadogradi server sa %1$s na barem %2$s kako bi nastavio koristiti aplikaciju nakon nadogradnje.</string>
+    <string name="prefer_exoplayer_ffmpeg_content">Daj prednost FFMpeg-u za audio iako Codec postoji na uređaju.</string>
+    <string name="pref_external_player">Koristi vanjski video reproduktor</string>
+    <string name="current_queue">Trenutni niz</string>
+    <string name="lbl_subtitle_text_color">Boja podnaslova</string>
+    <string name="lbl_subtitle_background_color">Boja pozadine podnaslova</string>
+    <string name="lbl_subtitle_text_stroke_color">Boja ruba podnaslova</string>
+    <string name="past_week">Prošli tjedan</string>
+    <string name="pref_playback_advanced">Napredne postavke reprodukcije</string>
+    <string name="unreleased">Neobjavljeno</string>
+    <string name="pref_screensaver_ageratingmax_unlimited">Ukloni najvišu dobnu ocjenu</string>
+    <string name="scheduled_in_next_24_hours">Na rasporedu slijedeća 24 sata</string>
+    <string name="pref_screensaver_ageratingrequired_title">Iziskuj dobnu ocjenu</string>
+    <string name="random">Nasumice</string>
+    <string name="pref_screensaver_ageratingmax_zero">Sve dobne skupine</string>
+    <string name="pref_screensaver_ageratingmax_entry">Do dobi %1$d</string>
+    <string name="pref_screensaver_ageratingmax">Najviša dobna skupina</string>
+    <string name="pref_screensaver_ageratingrequired_disabled">Prikaži sve sadržaje</string>
+    <string name="preference_enable_trickplay">Omogući trickplay u video playeru</string>
 </resources>

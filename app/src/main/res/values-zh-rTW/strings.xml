@@ -19,7 +19,7 @@
     <string name="settings_title">設定</string>
     <string name="btn_cancel">取消</string>
     <string name="pref_max_bitrate_title">最大串流位元率</string>
-    <string name="pref_playback">重播</string>
+    <string name="pref_playback">播放設定</string>
     <string name="loading">讀取中…</string>
     <string name="video_error_unknown_error">載入影片失敗</string>
     <string name="lbl_movies">電影</string>
@@ -36,7 +36,7 @@
     <string name="lbl_on_now">正在觀看</string>
     <string name="lbl_next_up">接下來</string>
     <string name="lbl_repeat_options">重複的選項</string>
-    <string name="msg_playback_incompatible">無法播放這該影片格式</string>
+    <string name="msg_playback_incompatible">無法播放此影片格式</string>
     <string name="lbl_ok">確定</string>
     <string name="lbl_recordings">錄音</string>
     <string name="lbl_videos">影片</string>
@@ -90,7 +90,7 @@
     <string name="msg_cannot_play">此項目無法播放</string>
     <string name="msg_cannot_play_time">現在無法播放此項目</string>
     <string name="msg_playback_restricted">目前管理員不允許播放此項目</string>
-    <string name="msg_playback_not_allowed">此時無法重播</string>
+    <string name="msg_playback_not_allowed">前無法播放</string>
     <string name="lbl_born">"生日 "</string>
     <string name="lbl_sports">體育</string>
     <string name="lbl_select_date">選擇日期</string>
@@ -107,10 +107,7 @@
     <string name="lbl_prev_item">前一個項目</string>
     <string name="lbl_next_item">下一個項目</string>
     <string name="pref_next_up_timeout_summary">播放下一項目之前的等待時間</string>
-    <string name="pref_media_player">預設播放器</string>
     <string name="pref_about_title">關於</string>
-    <string name="pref_video_player_external">外部應用程式</string>
-    <string name="pref_video_player_auto">自動選擇</string>
     <string name="pref_theme_dark">暗色（預設）</string>
     <string name="lbl_my_media">我的媒體</string>
     <string name="lbl_image_size">圖片尺寸</string>
@@ -142,8 +139,7 @@
     <string name="lbl_tune_to_channel">切換頻道</string>
     <string name="lbl_load_channels">"載入頻道 "</string>
     <string name="lbl_search_hint">搜尋文字（選擇鍵盤）</string>
-    <string name="sum_tv_queuing">將本季之後的全部集數加入播放佇列中</string>
-    <string name="lbl_tv_queuing">自動將之後的集數加入播放佇列</string>
+    <string name="lbl_tv_queuing">自動播放下一集</string>
     <string name="lbl_ends">結束</string>
     <string name="lbl_min">" 分鐘"</string>
     <string name="lbl_item">項目</string>
@@ -212,7 +208,6 @@
     <string name="lbl_show_backdrop">顯示背景</string>
     <string name="lbl_refresh_switching">切換幀率</string>
     <string name="desc_premieres">為你所觀看的任何系列節目展示一排新的試播集</string>
-    <string name="lbl_bitstream_dts">位元流DTS音訊</string>
     <string name="lbl_on_schedule">已排程</string>
     <string name="lbl_premiere">首映</string>
     <string name="lbl_show_indicators">顯示指標</string>
@@ -221,7 +216,6 @@
     <string name="lbl_resume_preroll">恢復前置簡介</string>
     <string name="lbl_news">新聞</string>
     <string name="lbl_new_only">只有新的</string>
-    <string name="lbl_audio_delay">音訊延遲</string>
     <string name="lbl_premieres">第一次播放</string>
     <string name="lbl_repeat_episodes">重複集數</string>
     <string name="lbl_live_broadcasts">直播</string>
@@ -229,10 +223,7 @@
     <string name="lbl_colored_backgrounds">顏色背景編碼</string>
     <string name="lbl_start_favorites">將我的最愛放在開頭</string>
     <string name="lbl_image_type">圖片格式</string>
-    <string name="pref_video_player_exoplayer">ExoPlayer （系統播放器）</string>
-    <string name="pref_video_player_vlc">LibVLC (VLC解碼器)</string>
     <string name="pref_next_up_timeout_title">自動播放倒數計時時長</string>
-    <string name="pref_libvlc_audio_delay_title">LibVLC的預設音訊延遲</string>
     <string name="pref_theme_emerald">經典翡翠色</string>
     <string name="lbl_show_premieres">顯示該劇集首播</string>
     <string name="pref_device_model">設備型號</string>
@@ -244,13 +235,12 @@
     <string name="pref_subtitle_track_button">字幕選擇按鍵</string>
     <string name="pref_audio_track_button">音軌按鍵</string>
     <string name="lbl_unknown_key">未知 (%1s)</string>
-    <string name="bitrate_auto">自動位元率</string>
     <string name="bitrate_mbit">%1$,.0f Mbit/秒</string>
     <string name="bitrate_kbit">%1$,.0f Kbit/秒</string>
     <string name="lbl_pause">暫停</string>
     <string name="lbl_use_series_thumbnails_description">顯示集數時使用系列預覽圖</string>
     <string name="lbl_use_series_thumbnails">偏好系列預覽圖</string>
-    <string name="lbl_hide_unwatched_count">隱藏未觀看數</string>
+    <string name="lbl_hide_unwatched_count">影片已觀看</string>
     <string name="pref_watched_indicator">顯示已觀看指示</string>
     <string name="login_help_description">Jellyfin 需要可以連接上的伺服器。前往 docs.jellyfin.org 閱讀文件或掃描此QR code以了解如何使用 Jellyfin。</string>
     <string name="login_help_title">需要幫助嗎？</string>
@@ -294,10 +284,6 @@
     <string name="watch_count_overflow">99+</string>
     <string name="lbl_playback_control_ends">在 %1$s 結束</string>
     <string name="lbl_sign_in">請登入</string>
-    <string name="play_with">使用指定的播放器</string>
-    <string name="play_with_external_app">使用外部播放器</string>
-    <string name="play_with_exo_player">用 ExoPlayer 播放</string>
-    <string name="play_with_vlc">用 LibVLC 播放</string>
     <string name="just_one">就是這個</string>
     <string name="turn_off">關閉此選項</string>
     <string name="audio_error">無法播放音檔 %1$s</string>
@@ -309,14 +295,13 @@
     <string name="msg_live_tv_prev">要載入前 %1$d 小時的內容嗎？</string>
     <string name="msg_live_tv_next">要載入下 %1$d 小時的內容嗎？</string>
     <string name="lbl_load_guide_data">載入指南資料</string>
-    <string name="episode_missing_message_2">您的收藏庫中沒有這一集。即將停止播放。</string>
+    <string name="episode_missing_message_2">您的媒體庫中沒有這一集。即將停止播放。</string>
     <string name="episode_missing_message">您的收藏庫中沒有這一集。您要跳過並繼續觀看下一集嗎？</string>
     <string name="episode_missing">缺少集數</string>
     <string name="no_player_message">您似乎沒有可以播放影片的程式。這個選項需要您安裝第三方程式來播放影片。</string>
     <string name="no_player">無播放器</string>
     <string name="mark_watched_message">您似乎還沒看完這個項目。確定要標記為已觀看嗎？</string>
     <string name="mark_watched">標記為已觀看</string>
-    <string name="pref_video_player_choose">永遠詢問</string>
     <string name="lbl_tv_filter_status">接下來的 %1$d 小時</string>
     <string name="lbl_tv_channel_status">%2$d 個頻道中的第 %1$d 個</string>
     <string name="lbl_subtitle_track">選擇字幕軌</string>
@@ -342,7 +327,7 @@
     <string name="pref_customization">客製化</string>
     <string name="server_issue_ssl_handshake">SSL 握手失敗</string>
     <string name="server_issue_timeout">連線逾時</string>
-    <string name="server_issue_outdated_version">伺服器使用的版本為%1$s，但需要%2$s或更新版本</string>
+    <string name="server_issue_outdated_version">伺服器使用的版本為不被支援的%1$s版本，請更新至%2$s或更新版本</string>
     <string name="server_issue_unsupported_version">伺服器使用的版本 %1$s 不被支援</string>
     <string name="server_issue_missing_version">無法確定伺服器版本</string>
     <string name="server_issue_invalid_product">伺服器版本不相容</string>
@@ -423,7 +408,6 @@
     <string name="lbl_auto_crop">自動裁切</string>
     <string name="lbl_shuffle_queue">切換至隨機播放</string>
     <string name="lbl_community_rating">社群評價</string>
-    <string name="lbl_subtitle_stroke">字幕大小</string>
     <string name="login_quickconnect_step_2">2. 開啟用戶選項, 然後按快速連接Quick Connect</string>
     <string name="login_quickconnect_step_1">1. 開啟Jellyfin流動應用程式或用瀏覽器開啟Jellyfin網頁, 並登入你的帳戶</string>
     <string name="app_notification_uimode_invalid">此應用程式已針對電視進行了優化. 我們建議在其他設備上使用我們的流動應用程式.</string>
@@ -435,7 +419,6 @@
     <string name="pref_crash_reports_disabled">不傳送崩潰報告</string>
     <string name="pref_crash_report_logs_enabled">崩潰報告包括附有日誌記錄</string>
     <string name="action_connect">連接</string>
-    <string name="lbl_subtitle_fg">字幕文字顏色</string>
     <string name="image_size_smallest">最小</string>
     <string name="image_size_xlarge">加大</string>
     <string name="color_darkgrey">暗灰色</string>
@@ -456,7 +439,6 @@
     <string name="input_username">使用者名稱</string>
     <string name="action_login">登入</string>
     <string name="state_disabled">已禁用</string>
-    <string name="lbl_adjust">調節</string>
     <plurals name="seconds">
         <item quantity="other">%1$s 秒</item>
     </plurals>
@@ -466,17 +448,16 @@
     <string name="lbl_album_artists">專輯藝術家</string>
     <string name="enable_reactive_homepage">啟用反應式(reactive) 主頁</string>
     <string name="lbl_quality_profile">質量概况</string>
-    <string name="server_unsupported_notification">此伺服器使用 Jellyfin %1$s 版本不被支援。請更新到 Jellyfin %2$s 版本以繼續使用程式。</string>
+    <string name="server_unsupported_notification">此伺服器使用 Jellyfin %1$s 版本不被支援。請更新到 Jellyfin %2$s 或更新版本以繼續使用程式。</string>
     <string name="pref_audio_night_mode">音訊夜間模式（實驗性）</string>
     <string name="not_set">未設置</string>
     <plurals name="minutes">
         <item quantity="other">%1$s 分</item>
     </plurals>
     <string name="image_type_poster">海報</string>
-    <string name="app_notification_beta">程式已更新至 %1$s 
-\n感謝您參與 Jellyfin 測試計劃</string>
+    <string name="app_notification_beta">程式已更新至 %1$s
+\n感謝您參與 Jellyfin 測試計劃。</string>
     <string name="desc_audio_night_mode">自動平衡音量水平</string>
-    <string name="lbl_subtitle_position">字幕距底部的偏移量</string>
     <string name="login_connect_to">正在連接伺服器 %1$s</string>
     <string name="login_other_options">其他選項:</string>
     <string name="pref_refresh_rate_scale_on_tv">在電視上縮放</string>
@@ -503,4 +484,75 @@
     <string name="item_deletion_failed">無法刪除 %1$s</string>
     <string name="pref_enable_media_management">啟用媒體文件管理</string>
     <string name="item_delete_confirm_title">刪除</string>
+    <string name="lbl_home">主頁</string>
+    <string name="because_you_watched">因為你已觀看 %1$s</string>
+    <string name="lbl_hide_watched_checkmark">還有剩餘集數</string>
+    <string name="random">隨機</string>
+    <string name="channels">頻道</string>
+    <string name="disable_ui_mode_warning">停用裝置類型警告</string>
+    <string name="unreleased">尚未發佈</string>
+    <string name="dolby_vision">杜比視界</string>
+    <string name="person_birthday_and_age">出生於 %1$s (%2$d)</string>
+    <string name="clear_image_cache">清除圖片緩存</string>
+    <string name="photo_albums">相冊</string>
+    <string name="photos">照片</string>
+    <string name="pref_playback_advanced">進階播放設定</string>
+    <string name="pref_screensaver_ageratingmax">最大年齡分級</string>
+    <string name="pref_screensaver_ageratingmax_zero">所有年齡段</string>
+    <string name="pref_screensaver_ageratingmax_unlimited">停用最大值</string>
+    <string name="pref_screensaver_ageratingrequired_title">需要年齡分級</string>
+    <string name="pref_screensaver_ageratingmax_entry">直至 %1$d 歲</string>
+    <string name="pref_screensaver_ageratingrequired_disabled">顯示所有項目</string>
+    <string name="pref_screensaver_ageratingrequired_enabled">僅顯示設置了年齡分級的項目</string>
+    <string name="prefer_exoplayer_ffmpeg">首選使用 FFmpeg 進行音訊播放</string>
+    <string name="prefer_exoplayer_ffmpeg_content">使用 FFmpeg 解碼音訊，即使平台有解碼器可用。</string>
+    <string name="lbl_subtitle_text_color">字幕文字顏色</string>
+    <string name="lbl_subtitle_background_color">字幕背景顏色</string>
+    <string name="lbl_subtitle_text_stroke_color">字幕邊框顏色</string>
+    <string name="past_week">過去一週</string>
+    <string name="scheduled_in_next_24_hours">預計未來 24 小時內</string>
+    <string name="past_24_hours">過去 24 小時</string>
+    <string name="pref_external_player">使用外部播放器</string>
+    <string name="continue_listening">繼續收聽</string>
+    <string name="app_notification_update_soon">將您的伺服器從 %1$s 更新到至少 %2$s，以便在下次更新後繼續使用此應用程式。</string>
+    <string name="current_queue">目前佇列</string>
+    <string name="dolby_atmos">Dolby Atmos</string>
+    <string name="ac3">杜比數位</string>
+    <string name="clear_image_cache_content">已使用: %1$s</string>
+    <string name="dts_x">DTS:X</string>
+    <string name="dca">DTS</string>
+    <string name="eac3">杜比數位Plus</string>
+    <string name="indicator_subtitles">隱藏式字幕</string>
+    <string name="dts_hd">DTS:HD</string>
+    <string name="all_channels">所有頻道</string>
+    <string name="lbl_runtime">運行時</string>
+    <string name="segment_action_ask_to_skip">詢問是否跳過</string>
+    <string name="video_start_delay">影片啟動延遲</string>
+    <string name="default_video_zoom">預設縮放模式</string>
+    <string name="pref_mediasegment_actions">媒體片段動作</string>
+    <string name="segment_action_nothing">無動作</string>
+    <string name="segment_action_skip">跳過</string>
+    <string name="preference_enable_trickplay">影片播放器中啟用特技播放功能</string>
+    <string name="segment_type_commercial">廣告</string>
+    <string name="segment_type_intro">片頭</string>
+    <string name="segment_type_preview">預告</string>
+    <string name="segment_type_outro">片尾</string>
+    <string name="segment_type_recap">前情提要</string>
+    <string name="segment_type_unknown">未知片段</string>
+    <plurals name="albums">
+        <item quantity="other">%1$s張專輯</item>
+    </plurals>
+    <string name="skip_forward_length">快轉長度</string>
+    <plurals name="songs">
+        <item quantity="other">%1$s首歌曲</item>
+    </plurals>
+    <plurals name="movies">
+        <item quantity="other">%1$s 部電影</item>
+    </plurals>
+    <plurals name="items">
+        <item quantity="other">%1$s項目</item>
+    </plurals>
+    <plurals name="tv_series">
+        <item quantity="other">%1$s 部電視劇</item>
+    </plurals>
 </resources>

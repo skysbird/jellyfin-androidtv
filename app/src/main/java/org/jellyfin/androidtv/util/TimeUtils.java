@@ -2,17 +2,11 @@ package org.jellyfin.androidtv.util;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.text.format.DateFormat;
 
 import org.jellyfin.androidtv.R;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Locale;
-import java.util.TimeZone;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
 
 public class TimeUtils {
@@ -61,94 +55,28 @@ public class TimeUtils {
         }
     }
 
-    public static Date convertToLocalDate(Date utcDate) {
-        TimeZone timeZone = Calendar.getInstance().getTimeZone();
-        Date convertedDate = new Date(utcDate.getTime() + timeZone.getRawOffset());
-
-        if (timeZone.inDaylightTime(convertedDate)) {
-            Date dstDate = new Date(convertedDate.getTime() + timeZone.getDSTSavings());
-
-            if (timeZone.inDaylightTime(dstDate)) {
-                return dstDate;
-            }
-        }
-
-        return convertedDate;
-    }
-
-    public static Date convertToUtcDate(Date localDate) {
-        TimeZone timeZone = Calendar.getInstance().getTimeZone();
-        Date convertedDate = new Date(localDate.getTime() - timeZone.getRawOffset());
-
-        if (timeZone.inDaylightTime(localDate)) {
-            Date dstDate = new Date(convertedDate.getTime() - timeZone.getDSTSavings());
-
-            if (timeZone.inDaylightTime(dstDate)) {
-                return dstDate;
-            }
-        }
-
-        return convertedDate;
-    }
-
-    public static int numYears(Date start, Date end) {
-        Calendar calStart = Calendar.getInstance();
-        calStart.setTime(start);
-        Calendar calEnd = Calendar.getInstance();
-        calEnd.setTime(end);
-        return numYears(calStart, calEnd);
-    }
-
-    public static int numYears(Date start, Calendar end) {
-        Calendar calStart = Calendar.getInstance();
-        calStart.setTime(start);
-        return numYears(calStart, end);
-    }
-
-    public static int numYears(Calendar start, Calendar end) {
-        int age = end.get(Calendar.YEAR) - start.get(Calendar.YEAR);
-        if (end.get(Calendar.MONTH) < start.get(Calendar.MONTH)) {
-            age--;
-        } else if (end.get(Calendar.MONTH) == start.get(Calendar.MONTH)
-                && end.get(Calendar.DAY_OF_MONTH) < start.get(Calendar.DAY_OF_MONTH)) {
-            age--;
-        }
-        return age;
-    }
-
-    public static String getFriendlyDate(Context context, Date date) {
+    public static String getFriendlyDate(Context context, LocalDateTime date) {
         return getFriendlyDate(context, date, false);
     }
 
-    public static String getFriendlyDate(Context context, Date date, boolean relative) {
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(date);
-        Calendar now = Calendar.getInstance();
-        if (cal.get(Calendar.YEAR) == now.get(Calendar.YEAR)) {
-            if (cal.get(Calendar.DAY_OF_YEAR) == now.get(Calendar.DAY_OF_YEAR)) {
+    public static String getFriendlyDate(Context context, LocalDateTime dateTime, boolean relative) {
+        LocalDateTime now = LocalDateTime.now();
+
+        if (dateTime.getYear() == now.getYear()) {
+            if (dateTime.getDayOfYear() == now.getDayOfYear()) {
                 return context.getString(R.string.lbl_today);
             }
-            if (cal.get(Calendar.DAY_OF_YEAR) == now.get(Calendar.DAY_OF_YEAR) + 1) {
+            if (dateTime.getDayOfYear() == now.getDayOfYear() + 1) {
                 return context.getString(R.string.lbl_tomorrow);
             }
-            if (cal.get(Calendar.DAY_OF_YEAR) < now.get(Calendar.DAY_OF_YEAR) + 7 && cal.get(Calendar.DAY_OF_YEAR) > now.get(Calendar.DAY_OF_YEAR)) {
-                return cal.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, Locale.getDefault());
+            if (dateTime.getDayOfYear() < now.getDayOfYear() + 7 && dateTime.getDayOfYear() > now.getDayOfYear()) {
+                return dateTime.format(DateTimeFormatter.ofPattern("EE", DateTimeExtensionsKt.getLocale(context)));
             }
             if (relative) {
-                return context.getString(R.string.lbl_in_x_days, cal.get(Calendar.DAY_OF_YEAR) - now.get(Calendar.DAY_OF_YEAR));
+                return context.getString(R.string.lbl_in_x_days, dateTime.getDayOfYear() - now.getDayOfYear());
             }
         }
 
-        return DateFormat.getDateFormat(context).format(date);
-    }
-
-    public static Date getDate(LocalDateTime date) {
-        return getDate(date, ZoneOffset.UTC);
-    }
-
-    public static Date getDate(LocalDateTime date, ZoneId zone) {
-        if (date == null) return null;
-
-        return Date.from(date.atZone(zone).toInstant());
+        return DateTimeExtensionsKt.getDateFormatter(context).format(dateTime);
     }
 }

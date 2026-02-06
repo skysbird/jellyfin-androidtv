@@ -1,15 +1,12 @@
 package org.jellyfin.androidtv.util
 
 import android.content.Context
-import android.media.AudioManager
 import android.widget.Toast
 import org.jellyfin.androidtv.preference.UserPreferences
-import org.jellyfin.androidtv.preference.UserPreferences.Companion.audioBehaviour
-import org.jellyfin.androidtv.preference.constant.AudioBehavior
 import org.jellyfin.sdk.model.api.UserDto
+import org.jellyfin.sdk.model.serializer.toUUIDOrNull
 import org.koin.core.component.KoinComponent
-import org.koin.core.component.get
-import timber.log.Timber
+import java.util.UUID
 import kotlin.math.roundToInt
 
 /**
@@ -78,14 +75,14 @@ object Utils : KoinComponent {
 	fun join(separator: String, vararg items: String?): String = join(separator, items.toList())
 
 	@JvmStatic
-	fun getMaxBitrate(): Int {
-		val maxRate = get<UserPreferences>()[UserPreferences.maxBitrate]
-		val autoRate = get<AutoBitrate>().bitrate
+	fun getMaxBitrate(userPreferences: UserPreferences): Int {
+		var maxRate = userPreferences[UserPreferences.maxBitrate]
 
-		return when {
-			maxRate == UserPreferences.MAX_BITRATE_AUTO && autoRate != null -> autoRate.toInt()
-			else -> (maxRate.toFloat() * 1000000).toInt()
-		}
+		// Use default when value is what was previously "auto"
+		if (maxRate == "0") maxRate = UserPreferences.maxBitrate.defaultValue
+
+		// Convert megabit to bit
+		return (maxRate.toFloat() * 1_000_000).toInt()
 	}
 
 	@JvmStatic
@@ -97,17 +94,6 @@ object Utils : KoinComponent {
 	}
 
 	@JvmStatic
-	fun downMixAudio(context: Context): Boolean {
-		val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-		if (am.isBluetoothA2dpOn) {
-			Timber.i("Downmixing audio due to wired headset")
-			return true
-		}
-
-		return get<UserPreferences>()[audioBehaviour] === AudioBehavior.DOWNMIX_TO_STEREO
-	}
-
-	@JvmStatic
 	fun getSafeSeekPosition(position: Long, duration: Long): Long = when {
 		position >= duration -> (duration - 1000).coerceAtLeast(0)
 		else -> position.coerceAtLeast(0)
@@ -115,4 +101,7 @@ object Utils : KoinComponent {
 
 	@JvmStatic
 	fun canManageRecordings(user: UserDto?): Boolean = user?.policy?.enableLiveTvManagement == true
+
+	@JvmStatic
+	fun uuidOrNull(string: String?): UUID? = string?.toUUIDOrNull()
 }

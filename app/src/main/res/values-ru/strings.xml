@@ -78,8 +78,7 @@
     <string name="msg_cannot_play">Этот элемент невозможно воспроизвести</string>
     <string name="lbl_no_items">Нет элементов</string>
     <string name="lbl_empty">Пусто</string>
-    <string name="lbl_tv_queuing">Поставить в очередь все последующие эпизоды</string>
-    <string name="sum_tv_queuing">Добавить остаток сезона в очередь, пока воспроизводится эпизод</string>
+    <string name="lbl_tv_queuing">Автоматическии включить следующий эпизод</string>
     <string name="lbl_search_hint">Искомый текст (выбор для клавиатуры)</string>
     <string name="lbl_play_first_unwatched">Воспроизвести первое непросмотренное</string>
     <string name="lbl_mark_unplayed">Отметить как не воспроизведённое</string>
@@ -169,7 +168,6 @@
     <string name="lbl_refresh_switching">Переключение частоты обновления</string>
     <string name="lbl_show_premieres">Показывать премьеры сезона</string>
     <string name="desc_premieres">Показывать ряд пилотных эпизодов для любого просматривемого сериала</string>
-    <string name="lbl_bitstream_dts">Транслировать DTS аудио</string>
     <string name="lbl_favorite">Избранное</string>
     <string name="lbl_song_title">Название композиции</string>
     <string name="lbl_album_name">Название альбома</string>
@@ -217,20 +215,13 @@
     <string name="lbl_repeat_episodes">Повтор эпизодов</string>
     <string name="lbl_premieres">Премьеры</string>
     <string name="lbl_new_episodes">Новые эпизоды</string>
-    <string name="lbl_audio_delay">Задержка аудио</string>
     <string name="lbl_new_only">Только новые</string>
     <string name="lbl_news">Новости</string>
     <string name="lbl_live_broadcasts">Прямые трансляции</string>
-    <string name="pref_video_player_vlc">LibVLC (экспериментальный)</string>
-    <string name="pref_video_player_external">Внешнее приложение</string>
-    <string name="pref_video_player_exoplayer">ExoPlayer</string>
-    <string name="pref_video_player_auto">Автоматический выбор</string>
     <string name="lbl_my_media">Мои медиафайлы</string>
     <string name="pref_next_up_timeout_title">Длительность таймера Очередного</string>
     <string name="pref_next_up_timeout_summary">Задержка воспроизведения следующего элемента</string>
-    <string name="pref_libvlc_audio_delay_title">Задержка аудио для libVLC по умолчанию</string>
     <string name="watch_now">Смотреть сейчас</string>
-    <string name="pref_media_player">Предпочитаемый проигрыватель</string>
     <string name="pref_about_title">О приложении</string>
     <string name="pref_app_theme">Тема приложения</string>
     <string name="pref_theme_emerald">Классическая изумрудная</string>
@@ -246,11 +237,6 @@
     <string name="lbl_unknown_key">Неизвестно (%1s)</string>
     <string name="bitrate_kbit">%1$,.0f Кбит/с</string>
     <string name="bitrate_mbit">%1$,.0f Мбит/с</string>
-    <string name="bitrate_auto">Авто</string>
-    <string name="play_with">Воспроизвести в</string>
-    <string name="play_with_external_app">Воспроизвести во внешнем приложении</string>
-    <string name="play_with_exo_player">Воспроизвести в ExoPlayer</string>
-    <string name="play_with_vlc">Воспроизвести с libVLC</string>
     <string name="just_one">Только этот один</string>
     <string name="turn_off">Отключить эту опцию</string>
     <string name="msg_no_items">Нет элементов для воспроизведения</string>
@@ -266,7 +252,6 @@
     <string name="episode_missing">Эпизод отсутствует</string>
     <string name="no_player_message">Не найдено приложение поддерживающее видео. Эта опция требует установки стороннего проигрывателя видео.</string>
     <string name="mark_watched">Отметить как просмотренное</string>
-    <string name="pref_video_player_choose">Всегда спрашивать</string>
     <string name="lbl_tv_filter_status">на следующие %1$d часов</string>
     <string name="lbl_tv_channel_status">%1$d из %2$d каналов</string>
     <string name="mark_watched_message">Элемент не воспроизведён до конца. Пометить как воспроизведённое\?</string>
@@ -319,7 +304,7 @@
     <string name="image_type_thumbnail">Бегунок</string>
     <string name="lbl_use_series_thumbnails_description">Использовать бегунки сериалов при отображении эпизодов</string>
     <string name="lbl_use_series_thumbnails">Предпочитать бегунки сериалов</string>
-    <string name="lbl_hide_unwatched_count">Скрыть счётчик непросмотренного</string>
+    <string name="lbl_hide_unwatched_count">Когда объект просматривается</string>
     <string name="pref_watched_indicator">Индикаторы просмотра</string>
     <string name="user_picker_last_user_summary">Использовать последнюю активную учётную запись</string>
     <string name="user_picker_last_user_title">Наиболее часто используемые</string>
@@ -438,7 +423,6 @@
     <string name="state_disabled">Отключено</string>
     <string name="action_connect">Соединение</string>
     <string name="lbl_subtitle_delay">Задержка субтитров</string>
-    <string name="lbl_adjust">Подстройка</string>
     <string name="live_tv_preferences">Опции эфирного ТВ</string>
     <string name="app_notification_uimode_invalid">Это приложение оптимизировано для телевизоров. Мы рекомендуем использовать наше мобильное приложение на других устройствах.</string>
     <string name="server_unsupported_notification">Этот сервер использует версию Jellyfin %1$s, которая не поддерживается. Обновитесь до Jellyfin %2$s или более новой, чтобы продолжить использовать приложение.</string>
@@ -460,12 +444,9 @@
     <string name="lbl_quality_profile">Профиль качества</string>
     <string name="desc_audio_night_mode">Автоматически выравнивает громкость звука</string>
     <string name="pref_audio_night_mode">Ночной аудиорежим (экспериментальный)</string>
-    <string name="lbl_subtitle_stroke">Цвет обводки субтитров</string>
     <string name="color_yellow">Жёлтый</string>
     <string name="app_notification_beta">Приложение обновлено до версии %1$s
-\nСпасибо вам за участие в бета-тестировании Jellyfin</string>
-    <string name="lbl_subtitle_fg">Цвет текста субтитров</string>
-    <string name="lbl_subtitle_position">Отступ субтитров от низа</string>
+\nСпасибо вам за участие в бета-тестировании Jellyfin.</string>
     <string name="color_white">Белый</string>
     <string name="color_black">Чёрный</string>
     <string name="color_darkgrey">Тёмно-серый</string>
@@ -523,4 +504,85 @@
     <string name="channels">Каналы</string>
     <string name="photo_albums">Фотоальбомы</string>
     <string name="photos">Фото</string>
+    <string name="all_channels">Все каналы</string>
+    <string name="lbl_home">Главная</string>
+    <string name="pref_playback_advanced">Дополнительные параметры воспроизведения</string>
+    <string name="current_queue">Текущая очередь</string>
+    <string name="pref_external_player">Используйте внешний проигрыватель</string>
+    <string name="continue_listening">Продолжить прослушивание</string>
+    <string name="random">Случайный</string>
+    <string name="app_notification_update_soon">Обновите свой сервер с %1$s по крайней мере до %2$s, чтобы продолжить работу с приложением после следующего обновления.</string>
+    <string name="unreleased">Еще не выпущено</string>
+    <string name="person_birthday_and_age">Родился %1$s (%2$d)</string>
+    <string name="clear_image_cache_content">Используется: %1$s</string>
+    <string name="lbl_hide_watched_checkmark">Когда остаются эпизоды</string>
+    <string name="pref_screensaver_ageratingmax_unlimited">Отключить максимум</string>
+    <string name="pref_screensaver_ageratingmax">Максимальный возрастной рейтинг</string>
+    <string name="pref_screensaver_ageratingmax_zero">Все возрасты</string>
+    <string name="pref_screensaver_ageratingmax_entry">До %1$d лет</string>
+    <string name="pref_screensaver_ageratingrequired_title">Требуется возрастной рейтинг</string>
+    <string name="pref_screensaver_ageratingrequired_enabled">Показывать только товары с установленным возрастным рейтингом</string>
+    <string name="pref_screensaver_ageratingrequired_disabled">Показать все товары</string>
+    <string name="lbl_runtime">Среда выполнения</string>
+    <string name="lbl_subtitle_background_color">Цвет фона субтитров</string>
+    <string name="lbl_subtitle_text_color">Цвет текста субтитров</string>
+    <string name="default_video_zoom">Режим масштабирования по умолчанию</string>
+    <plurals name="movies">
+        <item quantity="one">%1$s фильм</item>
+        <item quantity="few">%1$s фильма</item>
+        <item quantity="many">%1$s фильмов</item>
+        <item quantity="other">%1$s фильмов</item>
+    </plurals>
+    <string name="dolby_vision">Dolby Vision</string>
+    <string name="ac3">DD</string>
+    <string name="dts_hd">DTS:HD</string>
+    <string name="past_week">Прошлая неделя</string>
+    <string name="scheduled_in_next_24_hours">Запланировано на следующие 24 часа</string>
+    <string name="prefer_exoplayer_ffmpeg">Предпочитать FFmpeg для воспроизведения аудио</string>
+    <string name="prefer_exoplayer_ffmpeg_content">Использовать FFmpeg для декодирования аудио, даже если доступны кодеки системы.</string>
+    <string name="video_start_delay">Задержка запуска видео</string>
+    <string name="segment_type_recap">В предыдущих сериях</string>
+    <string name="pref_mediasegment_actions">Действия с медиасегментами</string>
+    <string name="segment_action_ask_to_skip">Спрашивать прежде чем пропускать</string>
+    <string name="segment_action_skip">Пропускать</string>
+    <string name="segment_type_commercial">Реклама</string>
+    <string name="segment_type_unknown">Неизвестные сегменты</string>
+    <plurals name="tv_series">
+        <item quantity="one">%1$s сериал</item>
+        <item quantity="few">%1$s сериала</item>
+        <item quantity="many">%1$s сериалов</item>
+        <item quantity="other">%1$s сериалов</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="one">%1$s песня</item>
+        <item quantity="few">%1$s песни</item>
+        <item quantity="many">%1$s песней</item>
+        <item quantity="other">%1$s песней</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">%1$s альбом</item>
+        <item quantity="few">%1$s альбома</item>
+        <item quantity="many">%1$s альбомов</item>
+        <item quantity="other">%1$s альбомов</item>
+    </plurals>
+    <string name="segment_type_outro">Аутро</string>
+    <string name="segment_type_preview">Предпросмотр</string>
+    <string name="lbl_subtitle_text_stroke_color">Цвет штриха субтитров</string>
+    <string name="indicator_subtitles">CC</string>
+    <string name="dolby_atmos">Dolby Atmos</string>
+    <string name="dts_x">DTS:X</string>
+    <string name="dca">DTS</string>
+    <string name="eac3">DD+</string>
+    <plurals name="items">
+        <item quantity="one">%1$s предмет</item>
+        <item quantity="few">%1$s предмета</item>
+        <item quantity="many">%1$s предметов</item>
+        <item quantity="other">%1$s предметов</item>
+    </plurals>
+    <string name="segment_action_nothing">Ничего не делать</string>
+    <string name="segment_type_intro">Интро</string>
+    <string name="past_24_hours">Последние 24 часа</string>
+    <string name="clear_image_cache">Очистить кэш изображений</string>
+    <string name="preference_enable_trickplay">Включить trickplay при просмотре видео</string>
+    <string name="skip_forward_length">Длина перемотки вперед</string>
 </resources>

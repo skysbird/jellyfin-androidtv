@@ -9,6 +9,7 @@ import org.jellyfin.androidtv.ui.playback.PlaybackController;
 import org.jellyfin.androidtv.util.Utils;
 import org.jellyfin.androidtv.util.apiclient.StreamHelper;
 import org.jellyfin.sdk.model.api.ChapterInfo;
+import org.jellyfin.sdk.model.api.MediaSourceInfo;
 import org.koin.java.KoinJavaComponent;
 
 import java.util.List;
@@ -85,10 +86,7 @@ public class VideoPlayerAdapter extends PlayerAdapter {
 
     void updateCurrentPosition() {
         getCallback().onCurrentPositionChanged(this);
-
-        // only exoplayer supports reporting buffered position
-        if (isNativeMode())
-            getCallback().onBufferedPositionChanged(this);
+        getCallback().onBufferedPositionChanged(this);
     }
 
     void updatePlayState() {
@@ -113,10 +111,6 @@ public class VideoPlayerAdapter extends PlayerAdapter {
 
     boolean hasPreviousItem() {
         return playbackController.hasPreviousItem();
-    }
-
-    boolean isNativeMode() {
-        return playbackController.isNativeMode();
     }
 
     boolean canSeek() {
@@ -171,8 +165,8 @@ public class VideoPlayerAdapter extends PlayerAdapter {
         return playbackController.getCurrentlyPlayingItem();
     }
 
-    public double getPlaybackSpeed() {
-        return playbackController.getPlaybackSpeed();
+    MediaSourceInfo getCurrentMediaSource() {
+        return playbackController.getCurrentMediaSource();
     }
 
     boolean hasChapters() {

@@ -1,29 +1,30 @@
 package org.jellyfin.androidtv.util.sdk
 
 import android.content.Context
-import android.text.format.DateFormat
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.data.model.ChapterItemInfo
-import org.jellyfin.androidtv.ui.livetv.TvManager
 import org.jellyfin.androidtv.util.TimeUtils
 import org.jellyfin.androidtv.util.getQuantityString
+import org.jellyfin.androidtv.util.getTimeFormatter
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.imageApi
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.BaseItemKind
 import org.jellyfin.sdk.model.api.ImageType
 import org.jellyfin.sdk.model.api.LocationType
-import org.jellyfin.sdk.model.api.PlayAccess
-import java.util.Calendar
+import org.jellyfin.sdk.model.api.PersonKind
+import java.time.LocalDateTime
 
-fun BaseItemDto.getDisplayName(context: Context): String {
+fun BaseItemDto.getSeasonEpisodeName(context: Context): String {
 	val seasonNumber = when {
 		type == BaseItemKind.EPISODE
 			&& parentIndexNumber != null
 			&& parentIndexNumber != 0 ->
 			context.getString(R.string.lbl_season_number, parentIndexNumber)
+
 		else -> null
 	}
+
 	val episodeNumber = when {
 		type != BaseItemKind.EPISODE -> indexNumber?.toString()
 		parentIndexNumber == 0 -> context.getString(R.string.lbl_special)
@@ -32,21 +33,23 @@ fun BaseItemDto.getDisplayName(context: Context): String {
 				?: context.getString(R.string.lbl_episode_number, start)
 		}
 	}
-	val seasonEpisodeNumbers = listOfNotNull(seasonNumber, episodeNumber).joinToString(":")
 
+	return listOfNotNull(seasonNumber, episodeNumber).joinToString(":")
+}
+
+fun BaseItemDto.getDisplayName(context: Context): String {
 	val nameSeparator = when (type) {
 		BaseItemKind.EPISODE -> " — "
 		else -> ". "
 	}
 
-	return listOfNotNull(seasonEpisodeNumbers, name)
+	return listOfNotNull(getSeasonEpisodeName(context), name)
 		.filter { it.isNotEmpty() }
 		.joinToString(nameSeparator)
 }
 
 
 fun BaseItemDto?.canPlay() = this != null
-	&& playAccess == PlayAccess.FULL
 	&& isPlaceHolder != true
 	&& (type != BaseItemKind.EPISODE || locationType != LocationType.VIRTUAL)
 	&& type != BaseItemKind.PERSON
@@ -54,8 +57,6 @@ fun BaseItemDto?.canPlay() = this != null
 
 fun BaseItemDto.isLiveTv() = type == BaseItemKind.PROGRAM || type == BaseItemKind.LIVE_TV_CHANNEL
 fun BaseItemDto.isNew() = isSeries == true && isNews != true && isRepeat != true
-
-fun BaseItemDto.getProgramUnknownChannelName(): String? = TvManager.getChannel(TvManager.getAllChannelsIndex(channelId?.toString())).name
 
 fun BaseItemDto.getProgramSubText(context: Context) = buildString {
 	// Add the channel name if set
@@ -65,19 +66,20 @@ fun BaseItemDto.getProgramSubText(context: Context) = buildString {
 	episodeTitle?.let { append(episodeTitle, " ") }
 
 	// If the start time is on a different day, add the date
-	if (startDate?.dayOfYear != Calendar.getInstance()[Calendar.DAY_OF_YEAR])
-		append(TimeUtils.getFriendlyDate(context, TimeUtils.getDate(startDate)), " ")
+	if (startDate?.dayOfYear != LocalDateTime.now().dayOfYear)
+		append(TimeUtils.getFriendlyDate(context, startDate), " ")
 
 	// Add the start and end time
-	val dateFormat = DateFormat.getTimeFormat(context)
-	append(context.getString(
-		R.string.lbl_time_range,
-		dateFormat.format(TimeUtils.getDate(startDate)),
-		dateFormat.format(TimeUtils.getDate(endDate))
-	))
+	append(
+		context.getString(
+			R.string.lbl_time_range,
+			context.getTimeFormatter().format(startDate),
+			context.getTimeFormatter().format(endDate),
+		)
+	)
 }
 
-fun BaseItemDto.getFirstPerson(searchedType: String) = people?.firstOrNull { it.type == searchedType }
+fun BaseItemDto.getFirstPerson(searchedType: PersonKind) = people?.firstOrNull { it.type == searchedType }
 
 fun BaseItemDto.getFullName(context: Context): String? = when (type) {
 	BaseItemKind.EPISODE -> buildList {
@@ -98,9 +100,11 @@ fun BaseItemDto.getFullName(context: Context): String? = when (type) {
 	}.filterNot { it.isNullOrBlank() }.joinToString(" ")
 	// we actually want the artist name if available
 	BaseItemKind.AUDIO,
-	BaseItemKind.MUSIC_ALBUM -> listOfNotNull(albumArtist, name)
-		.filter { it.isNotEmpty() }
-		.joinToString(" - ")
+	BaseItemKind.MUSIC_ALBUM -> listOfNotNull(
+		artists?.joinToString(", ") ?: albumArtists?.joinToString(", ") ?: albumArtist,
+		name
+	).filter { it.isNotEmpty() }.joinToString(" - ")
+
 	else -> name
 }
 
@@ -110,18 +114,22 @@ fun BaseItemDto.getSubName(context: Context): String? = when (type) {
 			context.getString(
 				R.string.lbl_name_date,
 				name,
-				TimeUtils.getFriendlyDate(context, TimeUtils.getDate(premiereDate))
+				TimeUtils.getFriendlyDate(context, premiereDate)
 			)
+
 		else -> name
 	}
+
 	BaseItemKind.SEASON -> when {
 		childCount != null && childCount!! > 0 -> context.getQuantityString(R.plurals.episodes, childCount!!)
 		else -> ""
 	}
+
 	BaseItemKind.MUSIC_ALBUM -> when {
 		childCount != null && childCount!! > 0 -> context.getQuantityString(R.plurals.tracks, childCount!!)
 		else -> ""
 	}
+
 	BaseItemKind.AUDIO -> name
 	else -> officialRating
 }
@@ -138,6 +146,7 @@ fun BaseItemDto.buildChapterItems(api: ApiClient): List<ChapterItemInfo> = chapt
 				tag = dto.imageTag,
 				imageIndex = i,
 			)
+
 			else -> null
 		},
 	)

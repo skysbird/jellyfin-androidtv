@@ -11,7 +11,9 @@ import org.jellyfin.androidtv.auth.repository.UserRepository
 import org.jellyfin.androidtv.databinding.ClockUserBugBinding
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.constant.ClockBehavior
-import org.jellyfin.androidtv.util.ImageUtils
+import org.jellyfin.androidtv.ui.navigation.Destinations
+import org.jellyfin.androidtv.ui.navigation.NavigationRepository
+import org.jellyfin.androidtv.util.ImageHelper
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -24,6 +26,8 @@ class ClockUserView @JvmOverloads constructor(
 	private val binding: ClockUserBugBinding = ClockUserBugBinding.inflate(LayoutInflater.from(context), this, true)
 	private val userPreferences by inject<UserPreferences>()
 	private val userRepository by inject<UserRepository>()
+	private val navigationRepository by inject<NavigationRepository>()
+	private val imageHelper by inject<ImageHelper>()
 
 	var isVideoPlayer = false
 		set(value) {
@@ -31,17 +35,23 @@ class ClockUserView @JvmOverloads constructor(
 			updateClockVisibility()
 		}
 
+	val homeButton get() = binding.home
+
 	init {
 		updateClockVisibility()
 
 		val currentUser = userRepository.currentUser.value
 
 		binding.clockUserImage.load(
-			url = currentUser?.let(ImageUtils::getPrimaryImageUrl),
+			url = currentUser?.let(imageHelper::getPrimaryImageUrl),
 			placeholder = ContextCompat.getDrawable(context, R.drawable.ic_user)
 		)
 
 		binding.clockUserImage.isVisible = currentUser != null
+
+		binding.home.setOnClickListener {
+			navigationRepository.reset(Destinations.home, clearHistory = true)
+		}
 	}
 
 	private fun updateClockVisibility() {
@@ -53,5 +63,7 @@ class ClockUserView @JvmOverloads constructor(
 			ClockBehavior.IN_VIDEO -> isVideoPlayer
 			ClockBehavior.IN_MENUS -> !isVideoPlayer
 		}
+
+		binding.home.isVisible = !isVideoPlayer
 	}
 }

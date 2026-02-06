@@ -65,7 +65,7 @@
     <string name="btn_cancel">Anuluj</string>
     <string name="loading">Ładowanie…</string>
     <string name="video_error_unknown_error">Nie udało się załadować video</string>
-    <string name="lbl_tv_queuing">Dodaj do kolejki wszystkie dalsze odcinki</string>
+    <string name="lbl_tv_queuing">Odtwarzaj automatycznie następny odcinek</string>
     <string name="lbl_empty">Pusty</string>
     <string name="lbl_no_items">Brak elementów</string>
     <string name="msg_cannot_play">Dany obiekt nie może zostać odtworzony</string>
@@ -88,8 +88,7 @@
     <string name="lbl_mark_played">Oznacz jako odtworzone</string>
     <string name="lbl_mark_unplayed">Oznacz jako nieodtworzone</string>
     <string name="lbl_play_first_unwatched">Odtwórz pierwszy nieobejrzany</string>
-    <string name="lbl_search_hint">Wyszukaj (wybierz aby wyświetlić klawiaturę)</string>
-    <string name="sum_tv_queuing">Dodaj resztę sezonu do kolejki gdy odtwarzasz odcinek</string>
+    <string name="lbl_search_hint">Wyszukaj (wybierz, aby wyświetlić klawiaturę)</string>
     <string name="lbl_cancel_series">Anuluj serię</string>
     <string name="lbl_status">%1$s / %2$s</string>
     <string name="lbl_playlists">Playlisty</string>
@@ -97,8 +96,8 @@
     <string name="lbl_enable_cinema_mode">Tryb kinowy</string>
     <string name="lbl_episodes">Odcinki</string>
     <string name="lbl_album">Album</string>
-    <string name="lbl_songs">Utwory</string>
-    <string name="lbl_song">Utwór</string>
+    <string name="lbl_songs">Piosenki</string>
+    <string name="lbl_song">Piosenka</string>
     <string name="lbl_artists">Wykonawcy</string>
     <string name="lbl_albums">Albumy</string>
     <string name="lbl_programs">Programy</string>
@@ -155,7 +154,6 @@
     <string name="lbl_just_this_once">Tylko ten jeden raz</string>
     <string name="lbl_select_date">Wybierz datę</string>
     <string name="lbl_in_x_days">Za %d dni</string>
-    <string name="lbl_bitstream_dts">Strumień danych audio DTS</string>
     <string name="desc_premieres">Pokaż rząd nowych pilotów odcinków dowolnego oglądanego serialu</string>
     <string name="lbl_show_premieres">Pokaż premiery sezonu</string>
     <string name="lbl_refresh_switching">Przełączanie częstotliwości odświeżania</string>
@@ -188,7 +186,6 @@
     <string name="lbl_recent_recordings">Najnowsze nagrania</string>
     <string name="lbl_kids">Dzieci</string>
     <string name="lbl_sports">Sport</string>
-    <string name="bitrate_auto">Automatycznie</string>
     <string name="lbl_Reset">Resetowanie</string>
     <string name="pref_button_remapping_description">Naciśnij dowolny przycisk na pilocie telewizora, aby go przypisać</string>
     <string name="pref_subtitle_track_button">Przycisk ścieżki napisów</string>
@@ -199,13 +196,9 @@
     <string name="grid_direction">Kierunek siatki</string>
     <string name="pref_device_model">Model urządzenia</string>
     <string name="pref_app_theme">Motyw aplikacji</string>
-    <string name="pref_libvlc_audio_delay_title">Domyślne opóźnienie dźwięku dla LibVLC</string>
     <string name="watch_now">Oglądaj teraz</string>
     <string name="pref_next_up_timeout_summary">Jak długo należy czekać przed odtworzeniem następnej pozycji</string>
-    <string name="pref_media_player">Preferowany odtwarzacz multimedialny</string>
     <string name="pref_about_title">O</string>
-    <string name="pref_video_player_external">Zewnętrzna aplikacja</string>
-    <string name="pref_video_player_auto">Wybór automatyczny</string>
     <string name="pref_theme_emerald">Klasyczny szmaragd</string>
     <string name="pref_theme_dark">Ciemny (Domyślny)</string>
     <string name="lbl_my_media">Moje media</string>
@@ -218,7 +211,6 @@
     <string name="lbl_repeat_episodes">Powtórzone odcinki</string>
     <string name="lbl_premieres">Premiery</string>
     <string name="lbl_new_episodes">Nowe odcinki</string>
-    <string name="lbl_audio_delay">Opóźnienie dźwięku</string>
     <string name="lbl_new_only">Tylko nowe</string>
     <string name="lbl_news">Wiadomości</string>
     <string name="lbl_song_title">Tytuł piosenki</string>
@@ -241,8 +233,6 @@
     <string name="bitrate_kbit">Szybkość transmisji %1$,.0f Kbit/s</string>
     <string name="bitrate_mbit">Szybkość transmisji %1$,.0f Mbit/s</string>
     <string name="pref_next_up_timeout_title">Czas oczekiwania na następny odcinek</string>
-    <string name="pref_video_player_vlc">Odtwarzacz VLC (doświadczalny)</string>
-    <string name="pref_video_player_exoplayer">Odtwarzacz ExoPlayer</string>
     <string name="lbl_resume_preroll">Wznów przed filmem</string>
     <string name="lbl_series_recordings">Nagrywanie serii</string>
     <string name="lbl_episode_not_record">Ten serial NIE będzie nagrany</string>
@@ -270,11 +260,6 @@
     <string name="lbl_pause">Zatrzymaj</string>
     <string name="watch_count_overflow">99+</string>
     <string name="lbl_sign_in">Zaloguj się</string>
-    <string name="play_with">Odtwarzaj przy użyciu</string>
-    <string name="play_with_external_app">Odtwarzaj w zewnętrznej aplikacji</string>
-    <string name="play_with_exo_player">Odtwarzaj w ExoPlayer</string>
-    <string name="play_with_vlc">Odtwarzaj przy użyciu libVLC</string>
-    <string name="pref_video_player_choose">Zawsze pytaj</string>
     <string name="lbl_subtitle_track">Wybierz napisy</string>
     <string name="lbl_audio_track">Wybierz ścieżkę audio</string>
     <string name="login_username_field_empty">Nazwa użytkownika nie może być pusta</string>
@@ -292,7 +277,7 @@
     <string name="lbl_tomatoes">Pomidory</string>
     <string name="lbl_stars">Gwiazdy</string>
     <string name="lbl_playback_control_ends">Koniec o %1$s</string>
-    <string name="login_help_description">Jellyfin wymaga serwera do połączenia. Odwiedź naszą dokumentację na docs.jellyfin.org, lub zeskanuj kod QR aby rozpocząć pracę z Jellyfin.</string>
+    <string name="login_help_description">Jellyfin wymaga serwera do połączenia. Odwiedź naszą dokumentację na docs.jellyfin.org, lub zeskanuj kod QR, aby rozpocząć pracę z Jellyfin.</string>
     <string name="login_help_title">Potrzebuję pomocy\?</string>
     <string name="connect_manually_by_address">Wprowadź adres serwera</string>
     <string name="discovered_servers_empty">Nie wykryto serwerów w sieci lokalnej.</string>
@@ -350,7 +335,7 @@
     <string name="who_is_watching">Kto ogląda\?</string>
     <string name="no_user_warning">Nie możemy znaleźć żadnych kont!
 \nDodaj nowe konto używając przycisku \"Dodaj konto\".</string>
-    <string name="welcome_content">Połącz się z serwerem aby rozpocząć.</string>
+    <string name="welcome_content">Połącz się z serwerem, aby rozpocząć.</string>
     <string name="welcome_title">Witaj w Jellyfin!</string>
     <string name="saved_servers">Zapisane serwery</string>
     <string name="press_to_close">Naciśnij, aby zamknąć</string>
@@ -444,9 +429,6 @@
     <string name="pref_refresh_rate_scale_on_tv">Skala na telewizorze</string>
     <string name="pref_crash_report_logs">Dołącz logi</string>
     <string name="lbl_subtitle_delay">Opóźnienie napisów</string>
-    <string name="lbl_subtitle_fg">Kolor napisów</string>
-    <string name="lbl_subtitle_stroke">Rozmiar napisów</string>
-    <string name="lbl_subtitle_position">Odległość napisów od dołu</string>
     <string name="image_size_smallest">Najmniejszy</string>
     <string name="color_white">Biały</string>
     <string name="color_black">Czarny</string>
@@ -470,10 +452,9 @@
     <string name="pref_telemetry_category">Raportowanie błędów</string>
     <string name="pref_crash_report_logs_enabled">Logi będą dołączane do raportów o błędach</string>
     <string name="desc_audio_night_mode">Automatycznie wyrównuje poziom głośności</string>
-    <string name="lbl_adjust">Dopasuj</string>
     <string name="state_disabled">Wyłączone</string>
     <string name="app_notification_beta">Aplikacja zaktualizowana do wersji %1$s
-\nDziękujemy za uczestnictwo w beta testach Jellyfin</string>
+\nDziękujemy za uczestnictwo w beta testach Jellyfin.</string>
     <string name="item_deleted">Usunięto %1$s</string>
     <string name="item_deletion_failed">Nie można usunąć %1$s</string>
     <string name="pref_enable_media_management_description">Pokaż opcje zarządzania podczas przeglądania biblioteki</string>
@@ -524,4 +505,84 @@
     <string name="photos">Zdjęcia</string>
     <string name="photo_albums">Albumy zdjęciowe</string>
     <string name="lbl_hide_watched_checkmark">Gdy pozostały odcinki</string>
+    <string name="lbl_runtime">Czas odtwarzania</string>
+    <string name="dolby_vision">Dolby Vision</string>
+    <string name="indicator_subtitles">CC</string>
+    <string name="dolby_atmos">Dolby Atmos</string>
+    <string name="dts_x">DTS:X</string>
+    <string name="dts_hd">DTS:HD</string>
+    <string name="ac3">DD</string>
+    <plurals name="movies">
+        <item quantity="one">%1$s film</item>
+        <item quantity="few">%1$s filmy</item>
+        <item quantity="many">%1$s filmów</item>
+        <item quantity="other">%1$s filmów</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="one">%1$s piosenka</item>
+        <item quantity="few">%1$s piosenki</item>
+        <item quantity="many">%1$s piosenek</item>
+        <item quantity="other">%1$s piosenek</item>
+    </plurals>
+    <string name="person_birthday_and_age">Urodzony(-a) %1$s (%2$d)</string>
+    <string name="dca">DTS</string>
+    <string name="eac3">DD+</string>
+    <plurals name="items">
+        <item quantity="one">%1$s pozycja</item>
+        <item quantity="few">%1$s pozycje</item>
+        <item quantity="many">%1$s pozycji</item>
+        <item quantity="other">%1$s pozycji</item>
+    </plurals>
+    <plurals name="tv_series">
+        <item quantity="one">%1$s serial</item>
+        <item quantity="few">%1$s seriale</item>
+        <item quantity="many">%1$s seriali</item>
+        <item quantity="other">%1$s seriali</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="few">%1$s albumy</item>
+        <item quantity="many">%1$s albumów</item>
+        <item quantity="other">%1$s albumów</item>
+    </plurals>
+    <string name="clear_image_cache_content">Używane: %1$s</string>
+    <string name="clear_image_cache">Wyczyść pamięć podręczną obrazów</string>
+    <string name="random">Losowy</string>
+    <string name="unreleased">Jeszcze niewydany</string>
+    <string name="pref_playback_advanced">Zaawansowane preferencje odtwarzania</string>
+    <string name="lbl_home">Start</string>
+    <string name="pref_screensaver_ageratingmax_zero">Każdy wiek</string>
+    <string name="pref_screensaver_ageratingmax_unlimited">Wyłącz maksymalny wiek</string>
+    <string name="pref_screensaver_ageratingrequired_title">Wymagaj kategorii wiekowej</string>
+    <string name="pref_screensaver_ageratingrequired_enabled">Wyświetlaj jedynie elementy z ustawioną kategorią wiekową</string>
+    <string name="pref_screensaver_ageratingmax_entry">Maksymalnie do wieku %1$d</string>
+    <string name="pref_screensaver_ageratingrequired_disabled">Wyświetlaj wszystkie elementy</string>
+    <string name="pref_screensaver_ageratingmax">Maksymalna kategoria wiekowa</string>
+    <string name="all_channels">Wszystkie kanały</string>
+    <string name="app_notification_update_soon">Zaktualizuj serwer z wersji %1$s do co najmniej %2$s, aby móc dalej korzystać z aplikacji po kolejnej aktualizacji.</string>
+    <string name="current_queue">Bieżąca kolejka</string>
+    <string name="pref_external_player">Użyj zewnętrznego odtwarzacza</string>
+    <string name="continue_listening">Kontynuuj odtwarzanie</string>
+    <string name="past_week">Ostatni tydzień</string>
+    <string name="scheduled_in_next_24_hours">Zaplanowane w ciągu najbliższych 24 godzin</string>
+    <string name="past_24_hours">Ostatnie 24 godziny</string>
+    <string name="lbl_subtitle_text_color">Kolor tekstu napisów</string>
+    <string name="lbl_subtitle_background_color">Kolor tła napisów</string>
+    <string name="lbl_subtitle_text_stroke_color">Kolor obrysu napisów</string>
+    <string name="prefer_exoplayer_ffmpeg_content">Użyj FFmpeg do dekodowania dźwięku, nawet jeśli kodeki platformy są dostępne.</string>
+    <string name="prefer_exoplayer_ffmpeg">Preferuj FFmpeg do odtwarzania dźwięku</string>
+    <string name="video_start_delay">Opóźnienie rozpoczęcia wideo</string>
+    <string name="pref_mediasegment_actions">Działania segmentu mediów</string>
+    <string name="segment_type_recap">Podsumowania</string>
+    <string name="segment_action_nothing">Nie rób nic</string>
+    <string name="segment_action_skip">Pomiń</string>
+    <string name="segment_type_commercial">Reklamy</string>
+    <string name="segment_type_intro">Wstępy</string>
+    <string name="segment_type_unknown">Nieznane segmenty</string>
+    <string name="segment_type_outro">Zakończenia</string>
+    <string name="segment_type_preview">Zapowiedzi</string>
+    <string name="segment_action_ask_to_skip">Pytaj o pominięcie</string>
+    <string name="default_video_zoom">Domyślny tryb powiększenia</string>
+    <string name="preference_enable_trickplay">Włącz trickplay w odtwarzaczu wideo</string>
+    <string name="skip_forward_length">Długość pomijania do przodu</string>
 </resources>

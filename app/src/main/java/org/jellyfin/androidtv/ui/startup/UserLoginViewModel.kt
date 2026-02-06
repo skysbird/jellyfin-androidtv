@@ -64,6 +64,7 @@ class UserLoginViewModel(
 
 	fun clearLoginState() {
 		_loginState.value = null
+		_quickConnectState.value = UnknownQuickConnectState
 	}
 
 	/**
@@ -76,11 +77,13 @@ class UserLoginViewModel(
 		val server = server.value ?: return
 		_quickConnectState.emit(UnknownQuickConnectState)
 		quickConnectSecret = null
-		quickConnectApi.baseUrl = server.address
-		quickConnectApi.deviceInfo = defaultDeviceInfo.forUser(UUID.randomUUID())
+		quickConnectApi.update(
+			baseUrl = server.address,
+			deviceInfo = defaultDeviceInfo.forUser(UUID.randomUUID()),
+		)
 
 		try {
-			val response by quickConnectApi.quickConnectApi.initiate()
+			val response by quickConnectApi.quickConnectApi.initiateQuickConnect()
 
 			quickConnectSecret = response.secret
 			_quickConnectState.emit(PendingQuickConnectState(response.code))
@@ -108,7 +111,7 @@ class UserLoginViewModel(
 		val secret = quickConnectSecret ?: return false
 
 		try {
-			val state by quickConnectApi.quickConnectApi.connect(secret = secret)
+			val state by quickConnectApi.quickConnectApi.getQuickConnectState(secret = secret)
 
 			if (state.authenticated) {
 				_quickConnectState.emit(ConnectedQuickConnectState)

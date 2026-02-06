@@ -1,19 +1,17 @@
 package org.jellyfin.androidtv.util.profile
 
-import android.content.Context
 import org.jellyfin.androidtv.constant.Codec
-import org.jellyfin.androidtv.util.DeviceUtils
-import org.jellyfin.androidtv.util.Utils
 import org.jellyfin.androidtv.util.profile.ProfileHelper.audioDirectPlayProfile
 import org.jellyfin.androidtv.util.profile.ProfileHelper.deviceAV1CodecProfile
+import org.jellyfin.androidtv.util.profile.ProfileHelper.deviceAVCCodecProfile
+import org.jellyfin.androidtv.util.profile.ProfileHelper.deviceAVCLevelCodecProfiles
 import org.jellyfin.androidtv.util.profile.ProfileHelper.deviceHevcCodecProfile
 import org.jellyfin.androidtv.util.profile.ProfileHelper.deviceHevcLevelCodecProfiles
-import org.jellyfin.androidtv.util.profile.ProfileHelper.h264VideoLevelProfileCondition
-import org.jellyfin.androidtv.util.profile.ProfileHelper.h264VideoProfileCondition
-import org.jellyfin.androidtv.util.profile.ProfileHelper.max1080pProfileConditions
 import org.jellyfin.androidtv.util.profile.ProfileHelper.maxAudioChannelsCodecProfile
+import org.jellyfin.androidtv.util.profile.ProfileHelper.maxResolutionCodecProfile
 import org.jellyfin.androidtv.util.profile.ProfileHelper.photoDirectPlayProfile
 import org.jellyfin.androidtv.util.profile.ProfileHelper.subtitleProfile
+import org.jellyfin.androidtv.util.profile.ProfileHelper.supportsHevc
 import org.jellyfin.apiclient.model.dlna.CodecProfile
 import org.jellyfin.apiclient.model.dlna.CodecType
 import org.jellyfin.apiclient.model.dlna.DeviceProfile
@@ -23,13 +21,12 @@ import org.jellyfin.apiclient.model.dlna.EncodingContext
 import org.jellyfin.apiclient.model.dlna.ProfileCondition
 import org.jellyfin.apiclient.model.dlna.ProfileConditionType
 import org.jellyfin.apiclient.model.dlna.ProfileConditionValue
-import org.jellyfin.apiclient.model.dlna.SubtitleDeliveryMethod
 import org.jellyfin.apiclient.model.dlna.TranscodingProfile
 
 class ExoPlayerProfile(
-	context: Context,
-	disableVideoDirectPlay: Boolean = false,
-	isAC3Enabled: Boolean = false,
+	disableVideoDirectPlay: Boolean,
+	isAC3Enabled: Boolean,
+	downMixAudio: Boolean
 ) : DeviceProfile() {
 	private val downmixSupportedAudioCodecs = arrayOf(
 		Codec.Audio.AAC,
@@ -53,8 +50,12 @@ class ExoPlayerProfile(
 		add(Codec.Audio.TRUEHD)
 		add(Codec.Audio.PCM_ALAW)
 		add(Codec.Audio.PCM_MULAW)
+		add(Codec.Audio.PCM_S16LE)
+		add(Codec.Audio.PCM_S20LE)
+		add(Codec.Audio.PCM_S24LE)
 		add(Codec.Audio.OPUS)
 		add(Codec.Audio.FLAC)
+		add(Codec.Audio.VORBIS)
 	}.toTypedArray()
 
 	private val allSupportedAudioCodecsWithoutFFmpegExperimental = allSupportedAudioCodecs
@@ -74,15 +75,16 @@ class ExoPlayerProfile(
 				this.context = EncodingContext.Streaming
 				container = Codec.Container.TS
 				videoCodec = buildList {
-					if (deviceHevcCodecProfile.ContainsCodec(Codec.Video.HEVC, Codec.Container.TS)) add(Codec.Video.HEVC)
+					if (supportsHevc) add(Codec.Video.HEVC)
 					add(Codec.Video.H264)
 				}.joinToString(",")
-				audioCodec = when {
-					Utils.downMixAudio(context) -> downmixSupportedAudioCodecs
-					else -> allSupportedAudioCodecsWithoutFFmpegExperimental
+				audioCodec = when (downMixAudio) {
+					true -> downmixSupportedAudioCodecs
+					false -> allSupportedAudioCodecsWithoutFFmpegExperimental
 				}.joinToString(",")
 				protocol = "hls"
 				copyTimestamps = false
+				enableSubtitlesInManifest = true
 			},
 			// MP3 audio profile
 			TranscodingProfile().apply {
@@ -110,7 +112,9 @@ class ExoPlayerProfile(
 						Codec.Container.OGM,
 						Codec.Container.OGV,
 						Codec.Container.MP4,
-						Codec.Container.WEBM
+						Codec.Container.WEBM,
+						Codec.Container.TS,
+						Codec.Container.HLS
 					).joinToString(",")
 
 					videoCodec = arrayOf(
@@ -123,37 +127,34 @@ class ExoPlayerProfile(
 						Codec.Video.AV1
 					).joinToString(",")
 
-					audioCodec = when {
-						Utils.downMixAudio(context) -> downmixSupportedAudioCodecs
-						else -> allSupportedAudioCodecs
+					audioCodec = when (downMixAudio) {
+						true -> downmixSupportedAudioCodecs
+						false -> allSupportedAudioCodecs
 					}.joinToString(",")
 				})
 			}
 			// Audio direct play
-			add(audioDirectPlayProfile(allSupportedAudioCodecs + arrayOf(
-				Codec.Audio.MPA,
-				Codec.Audio.WAV,
-				Codec.Audio.WMA,
-				Codec.Audio.OGG,
-				Codec.Audio.OGA,
-				Codec.Audio.WEBMA,
-				Codec.Audio.APE,
-			)))
+			add(
+				audioDirectPlayProfile(
+					allSupportedAudioCodecs + arrayOf(
+						Codec.Audio.MPA,
+						Codec.Audio.WAV,
+						Codec.Audio.WMA,
+						Codec.Audio.OGG,
+						Codec.Audio.OGA,
+						Codec.Audio.WEBMA,
+						Codec.Audio.APE,
+					)
+				)
+			)
 			// Photo direct play
 			add(photoDirectPlayProfile)
 		}.toTypedArray()
 
 		codecProfiles = buildList {
 			// H264 profile
-			add(CodecProfile().apply {
-				type = CodecType.Video
-				codec = Codec.Video.H264
-				conditions = buildList {
-					add(h264VideoProfileCondition)
-					add(h264VideoLevelProfileCondition)
-					if (!DeviceUtils.has4kVideoSupport()) addAll(max1080pProfileConditions)
-				}.toTypedArray()
-			})
+			add(deviceAVCCodecProfile)
+			addAll(deviceAVCLevelCodecProfiles)
 			// H264 ref frames profile
 			add(CodecProfile().apply {
 				type = CodecType.Video
@@ -198,28 +199,33 @@ class ExoPlayerProfile(
 			// AV1 profile
 			add(deviceAV1CodecProfile)
 			// Limit video resolution support for older devices
-			if (!DeviceUtils.has4kVideoSupport()) {
-				add(CodecProfile().apply {
-					type = CodecType.Video
-					conditions = max1080pProfileConditions
-				})
-			}
+			add(maxResolutionCodecProfile)
 			// Audio channel profile
-			add(maxAudioChannelsCodecProfile(channels = 8))
+			add(maxAudioChannelsCodecProfile(channels = if (downMixAudio) 2 else 8))
 		}.toTypedArray()
 
-		subtitleProfiles = arrayOf(
-			subtitleProfile(Codec.Subtitle.SRT, SubtitleDeliveryMethod.External),
-			subtitleProfile(Codec.Subtitle.SUBRIP, SubtitleDeliveryMethod.External),
-			subtitleProfile(Codec.Subtitle.ASS, SubtitleDeliveryMethod.Encode),
-			subtitleProfile(Codec.Subtitle.SSA, SubtitleDeliveryMethod.Encode),
-			subtitleProfile(Codec.Subtitle.PGS, SubtitleDeliveryMethod.Embed),
-			subtitleProfile(Codec.Subtitle.PGSSUB, SubtitleDeliveryMethod.Embed),
-			subtitleProfile(Codec.Subtitle.DVBSUB, SubtitleDeliveryMethod.Embed),
-			subtitleProfile(Codec.Subtitle.DVDSUB, SubtitleDeliveryMethod.Encode),
-			subtitleProfile(Codec.Subtitle.VTT, SubtitleDeliveryMethod.Embed),
-			subtitleProfile(Codec.Subtitle.SUB, SubtitleDeliveryMethod.Embed),
-			subtitleProfile(Codec.Subtitle.IDX, SubtitleDeliveryMethod.Embed)
-		)
+		subtitleProfiles = buildList {
+			// Jellyfin server only supports WebVTT subtitles in HLS, other text subtitles will be converted to WebVTT
+			// which we do not want so only allow delivery over HLS for WebVTT subtitles
+			subtitleProfile(Codec.Subtitle.VTT, embedded = true, hls = true, external = true)
+			subtitleProfile(Codec.Subtitle.WEBVTT, embedded = true, hls = true, external = true)
+
+			subtitleProfile(Codec.Subtitle.SRT, embedded = true, external = true)
+			subtitleProfile(Codec.Subtitle.SUBRIP, embedded = true, external = true)
+			subtitleProfile(Codec.Subtitle.TTML, embedded = true, external = true)
+
+			// Not all subtitles can be loaded standalone by the player
+			subtitleProfile(Codec.Subtitle.DVBSUB, embedded = true, encode = true)
+			subtitleProfile(Codec.Subtitle.IDX, embedded = true, encode = true)
+			subtitleProfile(Codec.Subtitle.PGS, embedded = true, encode = true)
+			subtitleProfile(Codec.Subtitle.PGSSUB, embedded = true, encode = true)
+
+			// ASS/SSA renderer only supports a small subset of the specification so encoding is required for correct rendering
+			subtitleProfile(Codec.Subtitle.ASS, encode = true)
+			subtitleProfile(Codec.Subtitle.SSA, encode = true)
+
+			// Unsupported formats that need encoding
+			subtitleProfile(Codec.Subtitle.DVDSUB, encode = true)
+		}.toTypedArray()
 	}
 }

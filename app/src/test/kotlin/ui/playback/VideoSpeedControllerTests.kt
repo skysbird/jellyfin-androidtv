@@ -16,7 +16,7 @@ class VideoSpeedControllerTests : FunSpec({
 	}
 
 	test("VideoSpeedController.SpeedSteps uses intervals of 0.25") {
-		VideoSpeedController.SpeedSteps.values().forEachIndexed { i, v ->
+		VideoSpeedController.SpeedSteps.entries.forEachIndexed { i, v ->
 			v.speed.shouldBe((i + 1) * 0.25f plusOrMinus 1.0E-4F)
 		}
 	}
@@ -73,7 +73,7 @@ class VideoSpeedControllerTests : FunSpec({
 	test("VideoSpeedController remembers previous instance speed value") {
 		var lastSetSpeed = 1.0f
 
-		VideoSpeedController.SpeedSteps.values().forEach { newSpeed ->
+		VideoSpeedController.SpeedSteps.entries.forEach { newSpeed ->
 			val mockController = mockk<PlaybackController>(relaxed = true)
 			val slot = slot<Float>()
 			justRun { mockController.setPlaybackSpeed(capture(slot)) }
@@ -111,7 +111,7 @@ class VideoSpeedControllerTests : FunSpec({
 		speedController.currentSpeed shouldBe VideoSpeedController.SpeedSteps.SPEED_1_00
 	}
 
-	test("VideoSpeedController.currentSpeed alwats sets the requested speed when LiveTV is off") {
+	test("VideoSpeedController.currentSpeed always sets the requested speed when LiveTV is off") {
 		val mockController = mockk<PlaybackController>(relaxed = true) {
 			every { isLiveTv } returns false
 		}

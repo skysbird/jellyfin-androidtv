@@ -76,8 +76,7 @@
     <string name="lbl_mark_played">Mark played</string>
     <string name="lbl_play_first_unwatched">Play first unwatched</string>
     <string name="lbl_search_hint">Search text (select for keyboard)</string>
-    <string name="sum_tv_queuing">Add the rest of the series to the queue when playing an episode</string>
-    <string name="lbl_tv_queuing">Queue all subsequent episodes</string>
+    <string name="lbl_tv_queuing">Play next episode automatically</string>
     <string name="lbl_empty">Empty</string>
     <string name="lbl_no_items">No items</string>
     <string name="msg_cannot_play">This item cannot be played</string>
@@ -91,7 +90,6 @@
     <string name="lbl_at_any_time">At any time</string>
     <string name="lbl_select_date">Select date</string>
     <string name="lbl_in_x_days">In %d days</string>
-    <string name="lbl_bitstream_dts">Bitstream DTS audio</string>
     <string name="desc_premieres">Show a row of new episode pilots for any programme you watch</string>
     <string name="lbl_show_premieres">Show season premieres</string>
     <string name="lbl_refresh_switching">Refresh rate switching</string>
@@ -199,6 +197,7 @@
     <string name="lbl_next_up">Next up</string>
     <string name="lbl_continue_watching">Continue watching</string>
     <string name="lbl_settings">Preferences</string>
+    <string name="lbl_home">Home</string>
     <string name="chapters">Chapters</string>
     <string name="lbl_image_size">Image size</string>
     <string name="lbl_image_type">Image type</string>
@@ -209,7 +208,6 @@
     <string name="lbl_repeat_episodes">Repeat episodes</string>
     <string name="lbl_premieres">Premieres</string>
     <string name="lbl_new_episodes">New episodes</string>
-    <string name="lbl_audio_delay">Audio delay</string>
     <string name="lbl_new_only">New only</string>
     <string name="pref_authentication_cat">Authentication</string>
     <string name="settings_title">Preferences</string>
@@ -221,14 +219,8 @@
     <string name="loading">Loading…</string>
     <string name="video_error_unknown_error">Failed to load video</string>
     <string name="lbl_just_this_once">Just this once</string>
-    <string name="pref_media_player">Preferred media player</string>
     <string name="pref_about_title">About</string>
-    <string name="pref_video_player_external">External app</string>
-    <string name="pref_video_player_vlc">LibVLC (experimental)</string>
-    <string name="pref_video_player_exoplayer">ExoPlayer</string>
-    <string name="pref_video_player_auto">Automatically choose</string>
     <string name="lbl_my_media">My media</string>
-    <string name="pref_libvlc_audio_delay_title">Default audio delay for LibVLC</string>
     <string name="watch_now">Watch now</string>
     <string name="pref_next_up_timeout_title">Next up timer duration</string>
     <string name="pref_next_up_timeout_summary">How long to wait before playing the next item</string>
@@ -246,7 +238,6 @@
     <string name="lbl_unknown_key">Unknown (%1s)</string>
     <string name="bitrate_kbit">%1$,.0f Kbit/s</string>
     <string name="bitrate_mbit">%1$,.0f Mbit/s</string>
-    <string name="bitrate_auto">Auto</string>
     <string name="just_one">Just this one</string>
     <string name="turn_off">Turn this option off</string>
     <string name="audio_error">Unable to play audio %1$s</string>
@@ -267,14 +258,9 @@
     <string name="mark_watched">Mark watched</string>
     <string name="lbl_tv_filter_status">for next %1$d hours</string>
     <string name="lbl_tv_channel_status">%1$d of %2$d channels</string>
-    <string name="pref_video_player_choose">Always ask</string>
     <string name="watch_count_overflow">99+</string>
     <string name="lbl_playback_control_ends">Ends at %1$s</string>
     <string name="lbl_sign_in">Please sign in</string>
-    <string name="play_with">Play with</string>
-    <string name="play_with_external_app">Play with external app</string>
-    <string name="play_with_exo_player">Play with ExoPlayer</string>
-    <string name="play_with_vlc">Play with libVLC</string>
     <string name="lbl_subtitle_track">Select subtitle track</string>
     <string name="lbl_audio_track">Select audio track</string>
     <string name="lbl_pause">Pause</string>
@@ -454,15 +440,11 @@
     <string name="image_size_smallest">Smallest</string>
     <string name="image_type_poster">Poster</string>
     <string name="lbl_subtitle_delay">Subtitle delay</string>
-    <string name="lbl_adjust">Adjust</string>
     <string name="lbl_quality_profile">Quality profile</string>
     <string name="desc_audio_night_mode">Levels out audio volume automatically</string>
     <string name="pref_audio_night_mode">Audio night mode (experimental)</string>
     <string name="lbl_additional_parts">Additional parts</string>
     <string name="state_disabled">Disabled</string>
-    <string name="lbl_subtitle_position">Subtitle offset from bottom</string>
-    <string name="lbl_subtitle_fg">Subtitle text colour</string>
-    <string name="lbl_subtitle_stroke">Subtitle stroke size</string>
     <string name="color_white">White</string>
     <string name="color_black">Black</string>
     <string name="color_darkgrey">Dark grey</string>
@@ -473,7 +455,7 @@
     <string name="color_pink">Pink</string>
     <string name="color_cyan">Cyan</string>
     <string name="app_notification_beta">App updated to %1$s
-\nThank you for participating in the Jellyfin beta program</string>
+\nThank you for participating in the Jellyfin beta program.</string>
     <string name="item_deleted">%1$s deleted</string>
     <string name="item_deletion_failed">Unable to delete %1$s</string>
     <string name="pref_enable_media_management_description">Show option to manage media while browsing</string>
@@ -514,4 +496,73 @@
     <string name="photo_albums">Photo albums</string>
     <string name="photos">Photos</string>
     <string name="lbl_hide_watched_checkmark">When there are episodes remaining</string>
+    <string name="lbl_runtime">Runtime</string>
+    <string name="clear_image_cache">Clear image cache</string>
+    <plurals name="albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="other">%1$s albums</item>
+    </plurals>
+    <string name="person_birthday_and_age">Born %1$s (%2$d)</string>
+    <string name="dolby_vision">Dolby Vision</string>
+    <string name="indicator_subtitles">CC</string>
+    <string name="dts_x">DTS:X</string>
+    <string name="dolby_atmos">Dolby Atmos</string>
+    <string name="dts_hd">DTS:HD</string>
+    <string name="dca">DTS</string>
+    <string name="ac3">DD</string>
+    <string name="eac3">DD+</string>
+    <plurals name="items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <plurals name="movies">
+        <item quantity="one">%1$s movie</item>
+        <item quantity="other">%1$s movies</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="one">%1$s song</item>
+        <item quantity="other">%1$s songs</item>
+    </plurals>
+    <plurals name="tv_series">
+        <item quantity="one">%1$s TV series</item>
+        <item quantity="other">%1$s TV series</item>
+    </plurals>
+    <string name="clear_image_cache_content">Used: %1$s</string>
+    <string name="random">Random</string>
+    <string name="pref_playback_advanced">Advanced playback preferences</string>
+    <string name="unreleased">Not yet released</string>
+    <string name="pref_screensaver_ageratingmax">Maximum age rating</string>
+    <string name="pref_screensaver_ageratingmax_zero">All ages</string>
+    <string name="pref_screensaver_ageratingmax_entry">Up to age %1$d</string>
+    <string name="pref_screensaver_ageratingmax_unlimited">Disable maximum</string>
+    <string name="pref_screensaver_ageratingrequired_title">Require age rating</string>
+    <string name="pref_screensaver_ageratingrequired_enabled">Only showing items with an age rating set</string>
+    <string name="pref_screensaver_ageratingrequired_disabled">Showing all items</string>
+    <string name="all_channels">All channels</string>
+    <string name="pref_external_player">Use external player</string>
+    <string name="current_queue">Current queue</string>
+    <string name="app_notification_update_soon">Update your server from %1$s to at least %2$s to continue using the app after the next update.</string>
+    <string name="continue_listening">Continue listening</string>
+    <string name="past_week">Past week</string>
+    <string name="scheduled_in_next_24_hours">Scheduled in next 24 hours</string>
+    <string name="past_24_hours">Past 24 hours</string>
+    <string name="lbl_subtitle_text_color">Subtitle text colour</string>
+    <string name="lbl_subtitle_background_color">Subtitle background colour</string>
+    <string name="lbl_subtitle_text_stroke_color">Subtitle stroke colour</string>
+    <string name="prefer_exoplayer_ffmpeg">Prefer FFmpeg for audio playback</string>
+    <string name="prefer_exoplayer_ffmpeg_content">Use FFmpeg to decode audio, even if platform codecs are available.</string>
+    <string name="video_start_delay">Video start delay</string>
+    <string name="pref_mediasegment_actions">Media segment actions</string>
+    <string name="segment_action_nothing">Do nothing</string>
+    <string name="segment_action_skip">Skip</string>
+    <string name="segment_type_commercial">Commercials</string>
+    <string name="segment_type_intro">Intros</string>
+    <string name="segment_type_outro">Outros</string>
+    <string name="segment_type_preview">Previews</string>
+    <string name="segment_type_recap">Recaps</string>
+    <string name="segment_type_unknown">Unknown segments</string>
+    <string name="default_video_zoom">Default zoom mode</string>
+    <string name="segment_action_ask_to_skip">Ask to skip</string>
+    <string name="skip_forward_length">Skip forward length</string>
+    <string name="preference_enable_trickplay">Enable trickplay in video player</string>
 </resources>

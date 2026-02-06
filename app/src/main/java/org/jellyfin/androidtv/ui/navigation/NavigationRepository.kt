@@ -47,41 +47,40 @@ interface NavigationRepository {
 	fun goBack(): Boolean
 
 	/**
-	 * Reset navigation to it's initial state and remvoe all history.
-	 * Optionally use a [Destination.Fragment] instead of the default destination.
+	 * Reset navigation to the initial destination or a specific [Destination.Fragment].
+	 *
+	 * @param clearHistory Empty out the back stack
 	 */
-	fun reset(destination: Destination.Fragment? = null)
+	fun reset(destination: Destination.Fragment? = null, clearHistory: Boolean)
+
+	/**
+	 * Reset navigation to the initial destination or a specific [Destination.Fragment] without clearing history.
+	 */
+	fun reset(destination: Destination.Fragment? = null) = reset(destination, false)
 }
 
 class NavigationRepositoryImpl(
-	private val initialDestination: Destination.Fragment,
+	private val defaultDestination: Destination.Fragment,
 ) : NavigationRepository {
 	private val fragmentHistory = Stack<Destination.Fragment>()
 
 	private val _currentAction = MutableSharedFlow<NavigationAction>(1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 	override val currentAction = _currentAction.asSharedFlow()
 
-	init {
-		// Never add the initial destination to the history to prevent an empty screen when the user
-		// uses the "back" button to close the app
-		_currentAction.tryEmit(NavigationAction.NavigateFragment(initialDestination, false, false))
-		Timber.d("Navigating to $initialDestination (via init)")
-	}
-
 	override fun navigate(destination: Destination, replace: Boolean) {
 		Timber.d("Navigating to $destination (via navigate function)")
 		val action = when (destination) {
-			is Destination.Fragment -> NavigationAction.NavigateFragment(destination, true, replace)
+			is Destination.Fragment -> NavigationAction.NavigateFragment(destination, true, replace, false)
 			is Destination.Activity -> NavigationAction.NavigateActivity(destination) {
 				Timber.d("Navigating to nothing")
 				_currentAction.tryEmit(NavigationAction.Nothing)
 			}
 		}
-		_currentAction.tryEmit(action)
 		if (destination is Destination.Fragment) {
 			if (replace && fragmentHistory.isNotEmpty()) fragmentHistory[fragmentHistory.lastIndex] = destination
 			else fragmentHistory.push(destination)
 		}
+		_currentAction.tryEmit(action)
 	}
 
 	override val canGoBack: Boolean get() = fragmentHistory.isNotEmpty()
@@ -95,11 +94,11 @@ class NavigationRepositoryImpl(
 		return true
 	}
 
-	override fun reset(destination: Destination.Fragment?) {
+	override fun reset(destination: Destination.Fragment?, clearHistory: Boolean) {
 		fragmentHistory.clear()
-		val actualDestination = destination ?: initialDestination
-		_currentAction.tryEmit(NavigationAction.NavigateFragment(actualDestination, false, false))
-		Timber.d("Navigating to $actualDestination (via reset)")
+		val actualDestination = destination ?: defaultDestination
+		_currentAction.tryEmit(NavigationAction.NavigateFragment(actualDestination, true, false, clearHistory))
+		Timber.d("Navigating to $actualDestination (via reset, clearHistory=$clearHistory)")
 	}
 }
 

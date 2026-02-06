@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.databinding.FragmentPictureViewerBinding
 import org.jellyfin.androidtv.ui.AsyncImageView
@@ -27,8 +26,8 @@ import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.imageApi
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.ImageType
+import org.jellyfin.sdk.model.api.ItemSortBy
 import org.jellyfin.sdk.model.api.SortOrder
-import org.jellyfin.sdk.model.constant.ItemSortBy
 import org.jellyfin.sdk.model.serializer.toUUIDOrNull
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
@@ -59,11 +58,13 @@ class PictureViewerFragment : Fragment(), View.OnKeyListener {
 		// Load requested item in viewmodel
 		lifecycleScope.launch {
 			val itemId = requireNotNull(arguments?.getString(ARGUMENT_ITEM_ID)?.toUUIDOrNull())
-			val albumSortBy = arguments?.getString(ARGUMENT_ALBUM_SORT_BY) ?: ItemSortBy.SortName
+			val albumSortBy = arguments?.getString(ARGUMENT_ALBUM_SORT_BY)?.let {
+				ItemSortBy.fromNameOrNull(it)
+			} ?: ItemSortBy.SORT_NAME
 			val albumSortOrder = arguments?.getString(ARGUMENT_ALBUM_SORT_ORDER)?.let {
-				Json.Default.decodeFromString<SortOrder>(it)
+				SortOrder.fromNameOrNull(it)
 			} ?: SortOrder.ASCENDING
-			pictureViewerViewModel.loadItem(itemId, albumSortBy, albumSortOrder)
+			pictureViewerViewModel.loadItem(itemId, setOf(albumSortBy), albumSortOrder)
 
 			val autoPlay = arguments?.getBoolean(ARGUMENT_AUTO_PLAY) == true
 			if (autoPlay) pictureViewerViewModel.startPresentation()
@@ -200,7 +201,7 @@ class PictureViewerFragment : Fragment(), View.OnKeyListener {
 		actionHideTimer = lifecycleScope.launch {
 			delay(AUTO_HIDE_ACTIONS_DURATION)
 
-			// Only auto-hide when there is an active presenation
+			// Only auto-hide when there is an active presentation
 			if (pictureViewerViewModel.presentationActive.value) hideActions()
 		}
 	}

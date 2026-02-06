@@ -14,25 +14,24 @@ import androidx.core.content.ContextCompat;
 import org.jellyfin.androidtv.R;
 import org.jellyfin.androidtv.ui.livetv.LiveTvGuide;
 import org.jellyfin.androidtv.ui.livetv.LiveTvGuideFragment;
-import org.jellyfin.androidtv.util.ImageUtils;
+import org.jellyfin.androidtv.util.ImageHelper;
 import org.jellyfin.androidtv.util.Utils;
-import org.jellyfin.apiclient.interaction.ApiClient;
-import org.jellyfin.apiclient.model.livetv.ChannelInfoDto;
+import org.jellyfin.sdk.model.api.BaseItemDto;
 import org.koin.java.KoinJavaComponent;
 
 public class GuideChannelHeader extends RelativeLayout {
     private AsyncImageView mChannelImage;
     private ImageView mFavImage;
-    private ChannelInfoDto mChannel;
+    private BaseItemDto mChannel;
     private Context mContext;
     private LiveTvGuide mTvGuide;
 
-    public GuideChannelHeader(Context context, LiveTvGuide tvGuide, ChannelInfoDto channel) {
+    public GuideChannelHeader(Context context, LiveTvGuide tvGuide, BaseItemDto channel) {
         super(context);
         initComponent(context, tvGuide, channel);
     }
 
-    private void initComponent(Context context, LiveTvGuide tvGuide, ChannelInfoDto channel) {
+    private void initComponent(Context context, LiveTvGuide tvGuide, BaseItemDto channel) {
         mContext = context;
         mChannel = channel;
         mTvGuide = tvGuide;
@@ -45,18 +44,30 @@ public class GuideChannelHeader extends RelativeLayout {
         ));
         this.addView(v);
         this.setFocusable(true);
+        this.setClickable(true);
         ((TextView) findViewById(R.id.channelName)).setText(channel.getName());
         ((TextView) findViewById(R.id.channelNumber)).setText(channel.getNumber());
         mChannelImage = findViewById(R.id.channelImage);
         mFavImage = findViewById(R.id.favImage);
 
-        if (mChannel.getUserData() != null && mChannel.getUserData().getIsFavorite())
+        if (mChannel.getUserData() != null && mChannel.getUserData().isFavorite())
             mFavImage.setVisibility(View.VISIBLE);
+
+        this.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mTvGuide instanceof LiveTvGuideFragment) {
+                    LiveTvGuideFragment fragment = (LiveTvGuideFragment) mTvGuide;
+                    fragment.playChannel(mChannel.getId());
+                }
+            }
+        });
     }
 
     public void loadImage() {
+        ImageHelper imageHelper = KoinJavaComponent.<ImageHelper>get(ImageHelper.class);
         mChannelImage.load(
-                ImageUtils.getPrimaryImageUrl(mChannel, KoinJavaComponent.<ApiClient>get(ApiClient.class)),
+                imageHelper.getPrimaryImageUrl(mChannel,null, ImageHelper.MAX_PRIMARY_IMAGE_HEIGHT),
                 null,
                 null,
                 0.0,
@@ -64,10 +75,11 @@ public class GuideChannelHeader extends RelativeLayout {
         );
     }
 
-    public ChannelInfoDto getChannel() { return mChannel; }
+    public BaseItemDto getChannel() { return mChannel; }
+    public void setChannel(BaseItemDto channel) { mChannel = channel; }
 
     public void refreshFavorite() {
-        if (mChannel.getUserData() != null && mChannel.getUserData().getIsFavorite())
+        if (mChannel.getUserData() != null && mChannel.getUserData().isFavorite())
             mFavImage.setVisibility(View.VISIBLE);
         else
             mFavImage.setVisibility(View.GONE);
@@ -85,5 +97,4 @@ public class GuideChannelHeader extends RelativeLayout {
             setBackground(ContextCompat.getDrawable(mContext, R.drawable.light_border));
         }
     }
-
 }

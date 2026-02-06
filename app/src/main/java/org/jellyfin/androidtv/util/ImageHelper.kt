@@ -1,5 +1,9 @@
 package org.jellyfin.androidtv.util
 
+import android.content.ContentResolver
+import android.content.Context
+import android.net.Uri
+import androidx.annotation.AnyRes
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.imageApi
 import org.jellyfin.sdk.model.api.BaseItemDto
@@ -7,11 +11,35 @@ import org.jellyfin.sdk.model.api.BaseItemKind
 import org.jellyfin.sdk.model.api.BaseItemPerson
 import org.jellyfin.sdk.model.api.ImageType
 import org.jellyfin.sdk.model.api.UserDto
-import org.jellyfin.sdk.model.serializer.toUUIDOrNull
+import java.util.UUID
 
 class ImageHelper(
 	private val api: ApiClient,
 ) {
+	companion object {
+		const val ASPECT_RATIO_2_3 = 2.0 / 3.0
+		const val ASPECT_RATIO_16_9 = 16.0 / 9.0
+		const val ASPECT_RATIO_7_9 = 7.0 / 9.0
+		const val ASPECT_RATIO_BANNER = 1000.0 / 185.0
+
+		const val MAX_PRIMARY_IMAGE_HEIGHT: Int = 370
+	}
+
+	fun getImageAspectRatio(item: BaseItemDto, preferParentThumb: Boolean): Double {
+		if (preferParentThumb && (item.parentThumbItemId != null || item.seriesThumbImageTag != null)) {
+			return ASPECT_RATIO_16_9
+		}
+
+		val primaryAspectRatio = item.primaryImageAspectRatio;
+		if (item.type == BaseItemKind.EPISODE) {
+			if (primaryAspectRatio != null) return primaryAspectRatio
+			if (item.parentThumbItemId != null || item.seriesThumbImageTag != null) return ASPECT_RATIO_16_9
+		}
+
+		if (item.type == BaseItemKind.USER_VIEW && item.imageTags?.containsKey(ImageType.PRIMARY) == true) return ASPECT_RATIO_16_9
+		return primaryAspectRatio ?: ASPECT_RATIO_7_9
+	}
+
 	fun getPrimaryImageUrl(item: BaseItemPerson, maxHeight: Int? = null): String? {
 		if (item.primaryImageTag == null) return null
 
@@ -30,9 +58,8 @@ class ImageHelper(
 
 		return api.imageApi.getUserImageUrl(
 			userId = item.id,
-			imageType = ImageType.PRIMARY,
 			tag = item.primaryImageTag,
-			maxHeight = ImageUtils.MAX_PRIMARY_IMAGE_HEIGHT,
+			maxHeight = MAX_PRIMARY_IMAGE_HEIGHT,
 		)
 	}
 
@@ -48,16 +75,20 @@ class ImageHelper(
 		)
 	}
 
-	fun getImageUrl(item: String, imageType: ImageType, imageTag: String): String? = item.toUUIDOrNull()?.let { itemId ->
+	fun getImageUrl(itemId: UUID, imageType: ImageType, imageTag: String): String =
 		api.imageApi.getItemImageUrl(
 			itemId = itemId,
 			imageType = imageType,
 			tag = imageTag,
-			maxHeight = ImageUtils.MAX_PRIMARY_IMAGE_HEIGHT,
+			maxHeight = MAX_PRIMARY_IMAGE_HEIGHT,
 		)
-	}
 
-	fun getPrimaryImageUrl(item: BaseItemDto, preferParentThumb: Boolean, fillWidth: Int? = null, fillHeight: Int? = null): String {
+	fun getPrimaryImageUrl(
+		item: BaseItemDto,
+		preferParentThumb: Boolean,
+		fillWidth: Int? = null,
+		fillHeight: Int? = null
+	): String {
 		var itemId = item.id
 		var imageTag = item.imageTags?.get(ImageType.PRIMARY)
 		var imageType = ImageType.PRIMARY
@@ -84,6 +115,9 @@ class ImageHelper(
 			if (item.albumId != null && item.albumPrimaryImageTag != null) {
 				itemId = item.albumId!!
 				imageTag = item.albumPrimaryImageTag
+			} else if (!item.artistItems.isNullOrEmpty()) {
+				itemId = item.artistItems!!.first().id
+				imageTag = null
 			} else if (!item.albumArtists.isNullOrEmpty()) {
 				itemId = item.albumArtists!!.first().id
 				imageTag = null
@@ -99,7 +133,11 @@ class ImageHelper(
 		)
 	}
 
-	fun getLogoImageUrl(item: BaseItemDto?, maxWidth: Int? = null, useSeriesFallback: Boolean = true): String? {
+	fun getLogoImageUrl(
+		item: BaseItemDto?,
+		maxWidth: Int? = null,
+		useSeriesFallback: Boolean = true
+	): String? {
 		val logoTag = item?.imageTags?.get(ImageType.LOGO)
 		return when {
 			// No item
@@ -130,7 +168,57 @@ class ImageHelper(
 					maxWidth = maxWidth,
 				)
 			}
+
 			else -> null
 		}
 	}
+
+	fun getThumbImageUrl(item: BaseItemDto, fillWidth: Int, fillHeight: Int): String {
+		val thumbTag = item.imageTags?.get(ImageType.THUMB)
+
+		return if (thumbTag == null) {
+			getPrimaryImageUrl(item, true, fillWidth, fillHeight)
+		} else {
+			api.imageApi.getItemImageUrl(
+				itemId = item.id,
+				tag = thumbTag,
+				imageType = ImageType.THUMB,
+				fillWidth = fillWidth,
+				fillHeight = fillHeight,
+			)
+		}
+	}
+
+	fun getBannerImageUrl(item: BaseItemDto, fillWidth: Int, fillHeight: Int): String {
+		val bannerTag = item.imageTags?.get(ImageType.BANNER)
+
+		return if (bannerTag == null) {
+			getPrimaryImageUrl(item, true, fillWidth, fillHeight)
+		} else {
+			api.imageApi.getItemImageUrl(
+				itemId = item.id,
+				tag = bannerTag,
+				imageType = ImageType.BANNER,
+				fillWidth = fillWidth,
+				fillHeight = fillHeight,
+			)
+		}
+	}
+
+
+	/**
+	 * A utility to return a URL reference to an image resource
+	 *
+	 * @param resourceId The id of the image resource
+	 * @return The URL of the image resource
+	 */
+	fun getResourceUrl(
+		context: Context,
+		@AnyRes resourceId: Int,
+	): String = Uri.Builder()
+		.scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
+		.authority(context.resources.getResourcePackageName(resourceId))
+		.appendPath(context.resources.getResourceTypeName(resourceId))
+		.appendPath(context.resources.getResourceEntryName(resourceId))
+		.toString()
 }
